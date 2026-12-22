@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-view="archive">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="청음시 야간시설 기록보관소 — 『야간 순찰 기록』 야간 순찰 테이프 복구 기록 열람 아카이브. 시즌 1·시즌 2 파일럿, 외부 제보 탐정 수첩, 협력 기록.">
+<title>청음시 야간시설 기록보관소 · 아카이브</title>
+<style>
+/* ============================================================
+   이 페이지가 될 수 있는 것 셋 —
+   1) 2000년대 지자체 청사 야간 기록보관소: 짙은 슬레이트·네이비 콘크리트 벽,
+      푸른 형광등, 철제 서가에 꽂힌 VHS 테이프 라벨(크림 라벨지 + 검은 잉크).
+   2) 2000년대 시청 인터넷 민원·점검 대장 화면: 네이비 표머리, 각진 표,
+      작은 모노 글자가 박힌 행정 서식.
+   3) 사설탐정의 미색 수첩과 빨간 종이클립: 누런 종이, 파란 손글씨, 빨간 펜,
+      은솔 조수의 Gaegu 손글씨.
+   고른 것: 1번(짙은 슬레이트·네이비 콘크리트)을 화면 바탕으로 깔고, 기록 문서는
+   2번(행정 대장·공문 서식)의 종이로, 탐정 메모 부록은 3번(미색 종이+빨간 클립)으로
+   실제 물건처럼 얹는다. '시청 보관소 뷰'는 차가운 네이비·푸른 형광, '탐정 수첩 뷰'는
+   같은 종이 위에 따뜻한 세피아 조명과 빨간 펜 대조 메모가 켜지는 구조.
+   바탕 #0b1118 ~ #16232f · 푸른 형광 #7cc0ea · 종이 #eef0ec · 잉크 #141e27
+   관인 빨강 #b23a2e · 탐정 손글씨 #22324d · 은솔 빨간 펜 #a8322d
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  --f-body: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --f-head: Hahmlet, "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --f-mono: "JetBrains Mono", "D2Coding", ui-monospace, Consolas, Menlo, monospace;
+  --f-pix: Galmuri11, "JetBrains Mono", ui-monospace, monospace;
+  --f-cond: "Barlow Condensed", "Pretendard", sans-serif;
+  --f-hand: Gaegu, "Nanum Pen", cursive;
+  --f-note: "Nanum Pen", Gaegu, cursive;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* ---------- 시청 보관소 뷰 (기본) ---------- */
+html[data-view="archive"] {
+  --bg-0: #0b1118;
+  --bg-1: #101a24;
+  --bg-2: #152230;
+  --bg-3: #1d2f41;
+  --line: #263a4d;
+  --line-2: #3c5770;
+  --txt: #dce7f0;
+  --txt-2: #a9bdcf;
+  --txt-3: #7f97ab;
+  --accent: #7cc0ea;
+  --accent-ink: #07131d;
+  --accent-dim: #3e6f92;
+  --seal: #b23a2e;
+  --amber: #e0a14a;
+
+  --paper: #eef0ec;
+  --paper-2: #e4e8e4;
+  --paper-rule: #b6c2c9;
+  --paper-rule-2: #d4dbdf;
+  --ink: #141e27;
+  --ink-2: #3a4853;
+  --ink-3: #586673;
+  --ink-blue: #22324d;
+  --tape-yellow: #e7d9ae;
+  --tape-ink: #221b10;
+  --memo-paper: #efe3c8;
+  --memo-ink: #23324d;
+  --red-pen: #a8322d;
+  --seal-red: #b23a2e;
+}
+
+/* ---------- 탐정 수첩 뷰 ---------- */
+html[data-view="detective"] {
+  --bg-0: #17120c;
+  --bg-1: #1e1810;
+  --bg-2: #261e14;
+  --bg-3: #33281a;
+  --line: #423527;
+  --line-2: #5d4a33;
+  --txt: #f0e4cc;
+  --txt-2: #ccba97;
+  --txt-3: #a18e6f;
+  --accent: #e2a552;
+  --accent-ink: #1d1408;
+  --accent-dim: #8a6a36;
+  --seal: #c14a3e;
+  --amber: #e2a552;
+
+  --paper: #efe3c8;
+  --paper-2: #e7d9ba;
+  --paper-rule: #c6b48e;
+  --paper-rule-2: #ddd0b0;
+  --ink: #2a2118;
+  --ink-2: #4e4132;
+  --ink-3: #665843;
+  --ink-blue: #2c4268;
+  --tape-yellow: #e7d9ae;
+  --tape-ink: #221b10;
+  --memo-paper: #f0e4cb;
+  --memo-ink: #1f2f4a;
+  --red-pen: #a8322d;
+  --seal-red: #a8322d;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-0);
+  color: var(--txt);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  transition: background-color .25s ease-out, color .25s ease-out;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 46% at 50% 0%, rgba(124, 192, 234, .10), transparent 62%),
+    radial-gradient(90% 42% at 50% 100%, rgba(38, 70, 96, .18), transparent 70%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 55%, #080c11 100%);
+}
+html[data-view="detective"] body::before {
+  background:
+    radial-gradient(120% 46% at 50% 0%, rgba(226, 165, 82, .12), transparent 62%),
+    radial-gradient(90% 42% at 50% 100%, rgba(94, 62, 30, .22), transparent 70%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 55%, #0e0a06 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  background-image: var(--grain);
+  background-size: 150px 150px;
+  mix-blend-mode: overlay;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--accent); }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.doc :focus-visible { outline-color: #1c5687; }
+html[data-view="detective"] .doc :focus-visible { outline-color: #8a3a22; }
+
+/* ---------- 상단 바 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(11, 17, 24, .93);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+  transition: background-color .25s ease-out, border-color .25s ease-out;
+}
+html[data-view="detective"] .topbar { background: rgba(23, 18, 12, .94); }
+.topbar-in {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 190px; }
+.brand-seal { width: 36px; height: 36px; flex: none; color: var(--accent); }
+.brand-text { min-width: 0; }
+.brand-ko {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--txt);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-en {
+  font-family: var(--f-cond);
+  font-size: 11px;
+  letter-spacing: .13em;
+  line-height: 1.3;
+  color: var(--txt-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--txt);
+  background: var(--bg-2);
+  white-space: nowrap;
+}
+.tree-toggle:active { transform: scale(.97); }
+.topbar-tools { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; justify-content: flex-end; }
+.view-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  min-width: 0;
+}
+.view-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--txt-2);
+  white-space: nowrap;
+  transition: background-color .16s ease-out, color .16s ease-out;
+}
+.view-btn:active { transform: scale(.97); }
+.view-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.bgm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: var(--bg-2);
+  color: var(--txt-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color .16s ease-out, color .16s ease-out, background-color .16s ease-out;
+}
+.bgm-btn:active { transform: scale(.97); }
+.bgm-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--bg-3); }
+.bgm-ico { font-size: 13px; line-height: 1; }
+.bgm-state { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; color: var(--txt-3); }
+.bgm-btn[aria-pressed="true"] .bgm-state { color: var(--accent); }
+.bgm-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; width: 14px; }
+.bgm-bars i { display: block; width: 2px; height: 4px; background: currentColor; opacity: .55; }
+.bgm-btn[aria-pressed="true"] .bgm-bars i { animation: bgmBar .9s ease-in-out infinite alternate; opacity: 1; }
+.bgm-btn[aria-pressed="true"] .bgm-bars i:nth-child(2) { animation-delay: .18s; }
+.bgm-btn[aria-pressed="true"] .bgm-bars i:nth-child(3) { animation-delay: .36s; }
+@keyframes bgmBar { from { height: 3px; } to { height: 12px; } }
+
+@media (max-width: 780px) {
+  .topbar-in { padding: 6px 12px 7px; gap: 6px 8px; }
+  .brand { flex: 1 1 0; min-width: 0; }
+  .brand-ko { font-size: 15px; }
+  .brand-en { font-size: 10px; letter-spacing: .1em; }
+  .tree-toggle { flex: none; padding: 0 10px; }
+  .topbar-tools { flex: 1 1 100%; order: 3; }
+  .view-switch { flex: 1 1 auto; }
+  .view-btn { flex: 1 1 0; padding: 0 6px; }
+  .bgm-btn { flex: none; }
+  .view-banner { font-size: 11.5px; }
+  .view-banner-in { padding: 5px 12px; gap: 5px 7px; }
+}
+
+/* ---------- 열람 뷰 안내 띠 ---------- */
+.view-banner {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--txt-2);
+  transition: background-color .25s ease-out, border-color .25s ease-out;
+}
+.view-banner-in {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vb-tag {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding: 1px 6px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 2px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.vb-text { min-width: 0; }
+
+/* ---------- 셸 · 사이드바 ---------- */
+.shell { display: block; }
+.sidebar {
+  background: var(--bg-1);
+  border-right: 1px solid var(--line);
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  transition: background-color .25s ease-out;
+}
+.tree-top { padding: 12px 12px 10px; border-bottom: 1px solid var(--line); }
+.tree-kicker { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--txt-3); }
+.tree-title { font-size: 12.5px; font-weight: 700; color: var(--txt); margin-top: 2px; }
+.tree-sub { font-size: 11.5px; line-height: 1.5; color: var(--txt-3); margin-top: 4px; }
+.tree-group { border-bottom: 1px solid var(--line); }
+.tree-group:last-child { border-bottom: 0; }
+.tree-folder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--txt);
+}
+.tree-folder:hover { background: var(--bg-2); }
+.tree-folder .chev { flex: none; width: 12px; height: 12px; color: var(--txt-3); transition: transform .15s ease-out; }
+.tree-folder[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.tree-folder .folder-name { min-width: 0; }
+.tree-folder .folder-count { margin-left: auto; font-family: var(--f-mono); font-size: 10.5px; color: var(--txt-3); font-weight: 400; }
+.tree-group.external .tree-folder { color: var(--amber); }
+.tree-group.external .tree-folder .chev { color: var(--amber); }
+.tree-group.coop .tree-folder { color: var(--accent); }
+.tree-list { list-style: none; margin: 0; padding: 0 6px 8px; }
+.tree-item, .tree-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 8px 5px 14px;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  text-align: left;
+  transition: background-color .12s ease-out;
+}
+.tree-link { flex-direction: row; align-items: center; gap: 6px; }
+.tree-item:hover, .tree-link:hover { background: var(--bg-2); }
+.tree-item[aria-current="true"] { background: var(--bg-3); border-left-color: var(--accent); }
+.tree-item:active, .tree-link:active { background: var(--bg-3); }
+.ti-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ti-code { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .03em; color: var(--accent); }
+.tree-group.external .ti-code { color: var(--amber); }
+.ti-name { font-size: 13px; line-height: 1.35; color: var(--txt); }
+.ti-st { font-size: 10.5px; font-weight: 700; letter-spacing: .01em; margin-left: auto; white-space: nowrap; }
+.st-done { color: #7fd3b6; }
+.st-delay { color: #e8b662; }
+.st-limit { color: #8dbbe4; }
+.st-lock { color: #e38a7e; }
+.st-miss { color: #a7b6c4; }
+.tree-link .ti-code { flex: none; }
+.tree-link .ti-name { font-size: 12.5px; }
+.tree-link .ti-arrow { margin-left: auto; color: var(--txt-3); font-family: var(--f-mono); font-size: 11px; }
+.tree-legend { padding: 10px 12px 0; font-size: 11px; line-height: 1.6; color: var(--txt-3); }
+.tree-legend b { font-weight: 700; color: var(--txt-2); }
+
+.scrim { display: none; }
+
+@media (min-width: 1000px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .sidebar {
+    position: sticky;
+    top: var(--head-h, 62px);
+    height: calc(100dvh - var(--head-h, 62px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tree-toggle { display: none; }
+  .scrim { display: none !important; }
+}
+@media (max-width: 999px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 80;
+    width: min(86vw, 330px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-103%);
+    transition: transform .2s ease-out, background-color .25s ease-out;
+    padding-top: env(safe-area-inset-top);
+    box-shadow: 12px 0 40px rgba(0, 0, 0, .55);
+    border-right: 1px solid var(--line-2);
+  }
+  .sidebar.is-open { transform: none; }
+  .scrim.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(4, 7, 10, .62);
+  }
+}
+@media (min-width: 1000px) and (max-width: 1319px) {
+  .shell { max-width: none; }
+}
+
+/* ---------- 본문 ---------- */
+#content { min-width: 0; }
+.crumb {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 12px 14px 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--txt-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: baseline;
+}
+.crumb-code { color: var(--accent); font-weight: 700; }
+.crumb-sep { opacity: .5; }
+#crumbName { color: var(--txt-2); }
+.doc-wrap { padding: 12px 14px calc(36px + env(safe-area-inset-bottom)); max-width: 940px; margin: 0 auto; }
+@media (min-width: 1000px) {
+  .crumb { padding: 18px 30px 0; }
+  .doc-wrap { padding: 14px 30px 60px; }
+}
+
+.doc { animation: docIn .16s ease-out; }
+@keyframes docIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 기록 종이(행정 서식) ---------- */
+.doc-paper {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .08);
+  padding: 20px 16px 24px;
+  overflow: hidden;
+  transition: background-color .25s ease-out;
+}
+.doc-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 160px 160px;
+  opacity: .28;
+  mix-blend-mode: multiply;
+}
+.doc-paper > * { position: relative; }
+@media (min-width: 640px) {
+  .doc-paper { padding: 28px 30px 32px; }
+}
+
+.doc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: start;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 14px;
+}
+.tape-chip {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.4;
+  padding: 3px 8px 3px 7px;
+  color: var(--tape-ink);
+  background: var(--tape-yellow);
+  border: 1px solid rgba(0, 0, 0, .28);
+  border-radius: 1px;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, .18);
+  margin-bottom: 8px;
+}
+.org-line { font-size: 11.5px; letter-spacing: .04em; color: var(--ink-3); }
+.doc-title {
+  font-family: var(--f-head);
+  font-size: clamp(23px, 4.6vw, 33px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-top: 2px;
+}
+.doc-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; font-family: var(--f-mono); }
+.doc-seal {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--seal-red);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--seal-red);
+  color: var(--seal-red);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--f-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: .02em;
+  transform: rotate(-4deg);
+  opacity: .82;
+  flex: none;
+}
+@media (max-width: 420px) {
+  .doc-seal { width: 60px; height: 60px; font-size: 9px; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--seal-red); }
+}
+
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.b-done { color: #135c49; background: #d9efe6; border-color: #86c0ae; }
+.b-delay { color: #744909; background: #f6e6c2; border-color: #cfa65d; }
+.b-limit { color: #1f466e; background: #dbe8f4; border-color: #90aecb; }
+.b-lock { color: #8b2a23; background: #f4dad4; border-color: #d3978e; }
+.b-miss { color: #3d4851; background: #dde3e7; border-color: #98a7b3; }
+.chip {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  border: 1px solid var(--paper-rule);
+  border-radius: 2px;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--paper-rule);
+  border: 1px solid var(--paper-rule);
+  margin-top: 12px;
+}
+.meta-grid > div { background: var(--paper); padding: 6px 9px 7px; min-width: 0; }
+.meta-grid dt { font-size: 10.5px; letter-spacing: .05em; color: var(--ink-3); line-height: 1.4; }
+.meta-grid dd { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+@media (min-width: 620px) {
+  .meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.doc-sec { margin-top: 22px; }
+#cam-gallery { scroll-margin-top: calc(var(--head-h, 62px) + 12px); }
+.doc-sec h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+.sec-idx {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--seal-red);
+  white-space: nowrap;
+}
+.sec-lead { font-size: 12px !important; color: var(--ink-3) !important; margin: -4px 0 8px !important; }
+.doc-sec p { font-size: 14.5px; line-height: 1.82; color: var(--ink); margin-bottom: 10px; }
+.doc-sec p:last-child { margin-bottom: 0; }
+.doc-sec strong { font-weight: 700; }
+.u-red { color: var(--red-pen); font-weight: 700; }
+
+.guide-list { list-style: none; margin: 0; padding: 0; }
+.guide-list li {
+  position: relative;
+  padding: 6px 0 6px 30px;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--ink);
+  border-bottom: 1px dashed var(--paper-rule-2);
+}
+.guide-list li:last-child { border-bottom: 0; }
+.guide-list li::before {
+  content: attr(data-n) ".";
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--seal-red);
+}
+
+/* ---------- 복구 대장 ---------- */
+.ledger { border-top: 1.5px solid var(--ink); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.ledger dt { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; line-height: 1.6; }
+.ledger dd { font-size: 13.5px; line-height: 1.6; color: var(--ink); min-width: 0; }
+@media (max-width: 400px) { .ledger-row { grid-template-columns: 78px minmax(0, 1fr); } }
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--paper-rule);
+  border-radius: 2px;
+  background: var(--paper);
+}
+table.ledger-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 12.5px; line-height: 1.55; }
+table.ledger-table th {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .02em;
+  text-align: left;
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+table.ledger-table td { padding: 7px 9px; border-top: 1px solid var(--paper-rule); vertical-align: top; color: var(--ink); }
+table.ledger-table tr:nth-child(even) td { background: var(--paper-2); }
+.table-cap { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
+.table-hint { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); margin-top: 4px; }
+@media (min-width: 640px) { .table-hint { display: none; } }
+
+/* ---------- 가림 표시 (누르면 복구 시도) ---------- */
+.mask {
+  display: inline-flex;
+  align-items: center;
+  min-height: 45px;
+  max-width: 100%;
+  padding: 4px 9px;
+  margin: 1px 1px;
+  vertical-align: middle;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  color: #d6e2ec;
+  background: #1a2530;
+  border: 1px dashed #6c88a0;
+  border-radius: 2px;
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, .07) 6px 8px);
+  transition: background-color .14s ease-out, border-color .14s ease-out;
+}
+.mask:active { transform: scale(.98); }
+.mask .mask-open { display: none; }
+.mask.is-open { background: #f6e4ba; border: 1px solid #c0933f; color: var(--ink); }
+.mask.is-open .mask-closed { display: none; }
+.mask.is-open .mask-open { display: inline; }
+.mask-open { font-family: var(--f-body); font-size: 13px; line-height: 1.6; font-weight: 600; }
+html[data-view="detective"] .mask {
+  background: transparent;
+  background-image: none;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0;
+}
+html[data-view="detective"] .mask .mask-closed { display: none; }
+html[data-view="detective"] .mask .mask-open {
+  display: inline;
+  background: #f6dfb4;
+  border-bottom: 2px solid var(--red-pen);
+  padding: 2px 6px;
+  color: var(--ink);
+}
+.mask-note { display: none; }
+html[data-view="detective"] .mask-note {
+  display: block;
+  margin: -2px 0 12px;
+  padding: 6px 10px;
+  font-family: var(--f-note);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-blue);
+  border-left: 2px solid var(--red-pen);
+  background: rgba(168, 50, 45, .06);
+}
+.mask-note .mn-tag { font-family: var(--f-mono); font-size: 10px; font-weight: 700; color: var(--red-pen); letter-spacing: .04em; margin-right: 5px; }
+
+/* 뷰별 노출 차이 */
+.det-only { display: none; }
+.det-only.inl { display: none; }
+html[data-view="detective"] .det-only { display: block; }
+html[data-view="detective"] .det-only.inl { display: inline; }
+html[data-view="detective"] .arch-only { display: none; }
+
+/* ---------- 야간 당직 수칙 게시지 ---------- */
+.rule-sheet {
+  background: #f5f0df;
+  border: 1px solid #c6b995;
+  border-radius: 1px;
+  padding: 15px 13px 13px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .14), 0 8px 18px rgba(0, 0, 0, .12);
+}
+html[data-view="detective"] .rule-sheet { background: #f4ecd4; }
+.rule-org { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--ink-3); text-align: center; }
+.rule-title { font-family: var(--f-head); font-size: 19px; font-weight: 700; text-align: center; line-height: 1.35; margin-top: 2px; text-wrap: balance; }
+.rule-sub { font-size: 11.5px; color: var(--ink-3); text-align: center; margin-top: 2px; }
+.rule-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.rule-list li { position: relative; padding: 6px 2px 6px 26px; font-size: 13.5px; line-height: 1.65; border-bottom: 1px dashed var(--paper-rule); }
+.rule-list li::before { content: attr(data-n) "."; position: absolute; left: 2px; top: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.rule-list li.rule-key { font-weight: 700; background: rgba(178, 58, 46, .08); }
+.rule-list li.rule-key::before { color: var(--seal-red); }
+.rule-foot { margin-top: 10px !important; font-size: 12.5px !important; line-height: 1.65 !important; color: var(--ink-2) !important; border-top: 1px solid var(--paper-rule); padding-top: 8px; }
+.rule-hand { font-family: var(--f-hand); font-size: 17px; line-height: 1.55; color: var(--red-pen); margin-top: 8px; }
+
+/* ---------- 캠코더 기록 갤러리 ---------- */
+.cam-intro { font-size: 12.5px !important; color: var(--ink-2) !important; }
+.cam-filter { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 6px; }
+.cam-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+}
+.cam-btn span { font-weight: 400; font-size: 11px; opacity: .78; }
+.cam-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cam-btn:active { transform: scale(.97); }
+.cam-status { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); margin: 0 0 10px; }
+.cam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.cam-card {
+  background: var(--paper-2);
+  border: 1px solid var(--paper-rule);
+  padding: 6px 6px 8px;
+  min-width: 0;
+}
+.cam-frame { background: #080d11; overflow: hidden; }
+.cam-frame img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1280; object-fit: cover; }
+.cam-card figcaption { padding: 6px 2px 0; }
+.cam-badge { font-family: var(--f-mono); font-size: 10.5px; line-height: 1.5; color: var(--ink-2); }
+.cam-badge b { color: var(--seal-red); font-weight: 700; letter-spacing: .02em; }
+.cam-title { font-family: var(--f-head); font-size: 14.5px; font-weight: 700; line-height: 1.35; margin: 2px 0 4px; color: var(--ink); }
+.cam-desc { font-size: 12px !important; line-height: 1.6 !important; color: var(--ink-2) !important; margin: 0 0 6px !important; }
+.cam-fine { font-size: 10.5px !important; line-height: 1.45 !important; color: var(--ink-3) !important; border-top: 1px dashed var(--paper-rule); padding-top: 4px; margin: 0 !important; }
+@media (max-width: 420px) {
+  .cam-grid { gap: 10px 8px; }
+  .cam-card { padding: 4px 4px 6px; }
+  .cam-title { font-size: 13px; }
+  .cam-desc { font-size: 11px !important; }
+  .cam-fine { font-size: 9.5px !important; }
+}
+
+/* ---------- 대조표 ---------- */
+.cmp-table td:first-child { font-weight: 700; white-space: nowrap; background: var(--paper-2); }
+.cmp-official { color: var(--ink-2); }
+.cmp-field { color: var(--ink-blue); font-family: var(--f-note); font-size: 15px; line-height: 1.5; }
+html[data-view="archive"] .cmp-field { font-family: var(--f-body); font-size: 12.5px; }
+
+/* ---------- 탐정 메모 부록 (빨간 클립 + 미색 종이) ---------- */
+.memo-clip { margin-top: 28px; }
+.memo-clip > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 12px 10px 48px;
+  list-style: none;
+  cursor: pointer;
+  background: #18232e;
+  color: #ece5d2;
+  border: 1px solid #4d6274;
+  border-radius: 2px;
+  transition: background-color .14s ease-out;
+}
+.memo-clip > summary::-webkit-details-marker { display: none; }
+.memo-clip > summary:hover { background: #1f2e3c; }
+.memo-clip > summary:active { transform: scale(.995); }
+html[data-view="detective"] .memo-clip > summary { background: #2c2114; border-color: #7a5c33; }
+.memo-clip[open] > summary { border-bottom-color: transparent; }
+.clip {
+  position: absolute;
+  left: 12px;
+  top: -14px;
+  width: 24px;
+  height: 58px;
+  transform: rotate(-12deg);
+  color: #cf4334;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+.memo-headtext { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.memo-tag {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #f0a792;
+  line-height: 1.3;
+}
+.memo-title { font-size: 14px; font-weight: 700; line-height: 1.4; color: #f1ead8; }
+.memo-title small { font-weight: 400; font-size: 11.5px; color: #b9c5cf; }
+.memo-caret { flex: none; width: 16px; height: 16px; color: #b9c5cf; transition: transform .15s ease-out; }
+.memo-clip[open] .memo-caret { transform: rotate(180deg); }
+
+.memo-body {
+  background: var(--memo-paper);
+  color: var(--memo-ink);
+  border: 1px solid #c8b78e;
+  border-top: 0;
+  padding: 14px 13px 12px;
+  background-image: repeating-linear-gradient(180deg, transparent 0 30px, rgba(57, 82, 114, .14) 30px 31px);
+  background-attachment: local;
+}
+.memo-src { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .02em; color: #6f5d3c; margin-bottom: 8px; }
+.det-list { list-style: none; margin: 0; padding: 0; }
+.det-list li { display: flex; gap: 8px; align-items: baseline; padding: 1px 0; font-family: var(--f-note); font-size: 17.5px; line-height: 1.75; color: var(--memo-ink); }
+.det-t { flex: none; font-family: var(--f-mono); font-size: 11px; color: #6f5d3c; letter-spacing: .02em; }
+.sol-line {
+  margin-top: 10px;
+  font-family: var(--f-hand);
+  font-size: 18.5px;
+  line-height: 1.55;
+  color: var(--red-pen);
+}
+.sol-sign { white-space: nowrap; font-family: var(--f-hand); font-size: 16.5px; color: var(--red-pen); margin-left: 4px; }
+.memo-foot { font-size: 10.5px; line-height: 1.5; color: #736245; border-top: 1px solid #d3c4a2; margin-top: 8px; padding-top: 6px; }
+
+/* ---------- 메모·수첩형 문서(기록 00 · 탐정 수첩) ---------- */
+.doc-paper.notebook { background: #efe4cb; }
+.doc-paper.notebook .meta-grid > div { background: #efe4cb; }
+.doc-paper.notebook .meta-grid { background: #c8b78e; border-color: #c8b78e; }
+.notebook-quote {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--seal-red);
+  background: rgba(168, 50, 45, .07);
+  font-family: var(--f-hand);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.timeline { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.timeline li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 4px 10px; padding: 7px 2px; border-bottom: 1px solid var(--paper-rule); font-size: 13.5px; line-height: 1.65; }
+.timeline .tl-t { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); font-weight: 700; padding-top: 2px; }
+.timeline .tl-d { color: var(--ink); }
+
+.pull-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--paper-rule); background: var(--paper-2); font-size: 13px; line-height: 1.65; margin-top: 10px; }
+.pull-note .pn-k { flex: none; font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; color: var(--seal-red); padding-top: 3px; letter-spacing: .03em; }
+
+.link-box { border: 1px solid var(--ink); padding: 13px 12px; margin-top: 4px; background: var(--paper-2); }
+.link-box .lb-k { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .05em; color: var(--ink-3); }
+.link-url { display: block; font-family: var(--f-mono); font-size: 11.5px; line-height: 1.55; color: var(--ink-blue); word-break: break-all; margin: 4px 0 10px; }
+.store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: .01em;
+}
+.store-link:hover { background: #223342; }
+.store-link:active { transform: scale(.97); }
+html[data-view="detective"] .store-link { background: #3a2b18; }
+.link-note { font-size: 11.5px; color: var(--ink-3); line-height: 1.6; margin-top: 8px; }
+
+/* ---------- 푸터 ---------- */
+.site-foot {
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+  padding: 18px 14px calc(22px + env(safe-area-inset-bottom));
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--txt-3);
+}
+.site-foot-in { max-width: 940px; margin: 0 auto; }
+.foot-line { font-size: 12.5px; color: var(--txt-2); }
+.foot-line a { color: var(--accent); word-break: break-all; display: inline-block; min-height: 44px; padding: 10px 0; line-height: 1.5; }
+.foot-meta { margin-top: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .02em; }
+.foot-note { margin-top: 4px; }
+@media (min-width: 1000px) { .site-foot { padding-left: 30px; padding-right: 30px; } }
+
+/* ---------- 모션 최소화 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="12.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <path d="M11.5 20.5h4l2.2-6.2 3.4 12 2.2-8 1.4 2.2h3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <p class="brand-ko">청음시 야간시설 기록보관소</p>
+        <p class="brand-en">CHEONGEUM TAPE ARCHIVE · 배포 기준 2026년</p>
+      </div>
+    </div>
+
+    <button class="tree-toggle" id="treeToggle" type="button" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      기록철
+    </button>
+
+    <div class="topbar-tools">
+      <div class="view-switch" role="group" aria-label="열람 뷰 전환">
+        <button class="view-btn" type="button" data-view-btn="archive" aria-pressed="true">시청 보관소 뷰</button>
+        <button class="view-btn" type="button" data-view-btn="detective" aria-pressed="false">탐정 수첩 뷰</button>
+      </div>
+      <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="보관실 배경음 켜기/끄기">
+        <span class="bgm-ico" aria-hidden="true">🔊</span>
+        <span>보관실 배경음</span>
+        <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="bgm-state" id="bgmState">OFF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="view-banner" aria-live="polite">
+  <div class="view-banner-in">
+    <span class="vb-tag arch-only">시청 보관소 뷰</span>
+    <span class="vb-tag det-only inl">탐정 수첩 뷰</span>
+    <span class="vb-text arch-only">청음시 야간시설 기록보관소 정식 열람 화면 · 배포 기준 2026년 · 테이프 무단 반출 금지</span>
+    <span class="vb-text det-only inl">외부 제보 사본 · 비공개 처리 구간 자동 복구 시도 · 탐정 대조 메모 표시</span>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="기록철 디렉토리">
+    <div class="tree-top">
+      <p class="tree-kicker">ARCHIVE DIRECTORY</p>
+      <p class="tree-title">야간 순찰 테이프 기록철</p>
+      <p class="tree-sub">복구 연도 2003–2004 · 공개 기준 2026년</p>
+    </div>
+    <nav class="tree" aria-label="기록 목록">
+
+      <section class="tree-group">
+        <button class="tree-folder" type="button" aria-expanded="true" aria-controls="grp-s1">
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>
+          <span class="folder-name">시즌 1 · 시내 기록</span>
+          <span class="folder-count">8</span>
+        </button>
+        <ul class="tree-list" id="grp-s1">
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-01" aria-current="true">
+              <span class="ti-top"><span class="ti-code">기록 01</span><span class="ti-st st-done">복구 완료</span></span>
+              <span class="ti-name">청음역 지하상가 B2</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-03" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 03</span><span class="ti-st st-done">복구 완료</span></span>
+              <span class="ti-name">청음 주공 104동 13층</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-04" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 04</span><span class="ti-st st-done">복구 완료</span></span>
+              <span class="ti-name">청음시립수영장</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-06" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 06</span><span class="ti-st st-done">복구 완료</span></span>
+              <span class="ti-name">청음여고 구관</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-07" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 07</span><span class="ti-st st-done">복구 완료</span></span>
+              <span class="ti-name">지하상가 B2 · 의류 구역</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-08" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 08</span><span class="ti-st st-done">복구 완료</span></span>
+              <span class="ti-name">104동 승강기 · 거울</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-09" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 09</span><span class="ti-st st-delay">복구 지연</span></span>
+              <span class="ti-name">이상대응반 상황실</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-10" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 10</span><span class="ti-st st-miss">미복구</span></span>
+              <span class="ti-name">청음터미널 1층</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tree-group">
+        <button class="tree-folder" type="button" aria-expanded="true" aria-controls="grp-s2">
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>
+          <span class="folder-name">시즌 2 · 외곽 파일럿</span>
+          <span class="folder-count">1</span>
+        </button>
+        <ul class="tree-list" id="grp-s2">
+          <li>
+            <button class="tree-item" type="button" data-doc="out-01" aria-current="false">
+              <span class="ti-top"><span class="ti-code">외곽-01</span><span class="ti-st st-limit">열람 제한</span></span>
+              <span class="ti-name">청음외곽 폐쇄 터널 관리소</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tree-group external">
+        <button class="tree-folder" type="button" aria-expanded="true" aria-controls="grp-ext">
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>
+          <span class="folder-name">외부 제보 · 탐정 수첩</span>
+          <span class="folder-count">5</span>
+        </button>
+        <ul class="tree-list" id="grp-ext">
+          <li>
+            <button class="tree-item" type="button" data-doc="rec-00" aria-current="false">
+              <span class="ti-top"><span class="ti-code">기록 00</span><span class="ti-st st-limit">열람 제한</span></span>
+              <span class="ti-name">탐정의 하루 · 2004.04.12</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-item" type="button" data-doc="det-notebook" aria-current="false">
+              <span class="ti-top"><span class="ti-code">수첩</span><span class="ti-st st-limit">열람 제한</span></span>
+              <span class="ti-name">탐정 수첩 · 시즌 1 선행 조사</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-link" type="button" data-open="out-01" data-cam-jump="A">
+              <span class="ti-code">CAM-A</span>
+              <span class="ti-name">탐정 가슴캠 · 2컷</span>
+              <span class="ti-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-link" type="button" data-open="out-01" data-cam-jump="B">
+              <span class="ti-code">CAM-B</span>
+              <span class="ti-name">조수 캠코더 · 2컷</span>
+              <span class="ti-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button class="tree-link" type="button" data-open="out-01" data-cam-jump="all">
+              <span class="ti-code">STILL</span>
+              <span class="ti-name">파일럿 v3 스틸 4컷</span>
+              <span class="ti-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tree-group coop">
+        <button class="tree-folder" type="button" aria-expanded="true" aria-controls="grp-co">
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>
+          <span class="folder-name">협력 기록</span>
+          <span class="folder-count">1</span>
+        </button>
+        <ul class="tree-list" id="grp-co">
+          <li>
+            <button class="tree-item" type="button" data-doc="support-831" aria-current="false">
+              <span class="ti-top"><span class="ti-code">협력</span><span class="ti-st st-limit">열람 가능</span></span>
+              <span class="ti-name">협력 · 의상 지원 (S831)</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </nav>
+    <p class="tree-legend"><b>안내</b> — 기록 02 · 05는 공개 편람에서 제외되었습니다. 각 기록 아래의 빨간 클립 표시를 누르면 <b>사설탐정 개인 메모</b>가 펼쳐집니다.</p>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main id="content">
+    <div class="crumb" aria-label="현재 기록">
+      <span>청음시 야간시설 기록보관소</span>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-code" id="crumbCode">기록 01</span>
+      <span class="crumb-sep">/</span>
+      <span id="crumbName">청음역 3번 출구 지하상가 B2</span>
+    </div>
+    <div class="doc-wrap">
+      <!-- ============================================================
+           기록 01 · 청음역 3번 출구 지하상가 B2
+           ============================================================ -->
+      <article class="doc" id="doc-rec-01" data-doc="rec-01" data-num="기록 01" data-title="청음역 3번 출구 지하상가 B2">
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 01 · CAM-01 · 야간 순찰 1조</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음역 3번 출구 지하상가 B2</h1>
+              <p class="doc-sub">기록 01 · 테이프 표기 2003.11.01 · 공개 2026.12.16</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-done">복구 완료</span>
+            <span class="chip">열람 구분 · 공개 복구본</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 01</dd></div>
+            <div><dt>상태</dt><dd>복구 완료</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2003.11.01</dd></div>
+            <div><dt>공개일</dt><dd>2026.12.16</dd></div>
+            <div><dt>촬영</dt><dd>야간 순찰 1조 · CAM-01</dd></div>
+            <div><dt>회수 결과</dt><dd>영상 1건 복구 · 대원 1명 미복귀</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">본 테이프는 청음역 3번 출구 지하상가 B2 폐점(21:30) 이후의 야간 순찰 기록이다. 열람은 청음시 야간시설 기록보관소 열람실에서만 한다.</li>
+              <li data-n="2">순찰 기록 영상을 처음부터 다시 보지 않는다. 열람 도중 화면이 멈추거나 인원이 달라 보이는 경우, 기록을 중단하고 열람실 담당자에게 알린다.</li>
+              <li data-n="3">지하상가 B2 의류 구역의 마네킹 수를 소리 내어 세지 않는다.</li>
+              <li data-n="4">B2 관련 열람 기록은 매일 01:00에 점검하며, 01:47 이후의 접속 기록이 확인된 경우 해당 기록을 열람 제한으로 전환한다.</li>
+              <li data-n="5">복구 담당자는 테이프의 물리적 손상 여부를 먼저 확인한 뒤 열람에 응한다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2003년 11월 1일 01:47, 청음역 3번 출구 지하상가 B2(폐점 후). 야간 순찰 1조 대원이 셔터가 내려진 상가 통로를 순찰하던 중, 의류 구역 진열대 사이를 지나다 <strong>뒤를 돌아본 직후</strong> 영상이 끊겼다. 주변 상가의 셔터는 모두 내려져 있었고 바닥에는 인기척이 없었다.</p>
+            <p>현장에서 확인된 진열대의 마네킹은 4개였다. 영상 종료 후 대원의 바디캠 1대(CAM-01)와 전원이 꺼진 무전기 1대가 회수되었다. 무전기의 배터리는 정상 방향으로 끼워져 있었으나 방전 상태였다.</p>
+            <p>테이프가 끊긴 직후의 마지막 프레임은 <button class="mask" type="button" data-mask-id="m01a" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 마네킹 4개 중 하나가 고개를 순찰자 방향으로 돌리고 있었음 · 3프레임</span></button> 상태로 남아 있다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>그 프레임. 마네킹은 원래 고개를 돌리지 않는다.</p>
+            <p>실종된 대원의 인적 사항은 <button class="mask" type="button" data-mask-id="m01b" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">순찰 1조 대원 A · 성명 비공개 (기록보관소 직권 비공개)</span></button> 처리되었다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>이름을 요청한 사람은 가족이 아니다. 접수 담당 칸이 비어 있다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>복구 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 일자</dt><dd>2003.11.02 (야간상황실 회수)</dd></div>
+              <div class="ledger-row"><dt>투입 인원</dt><dd>야간 순찰 1조 2명</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>청음역 3번 출구 지하상가 B2 (폐점 후)</dd></div>
+              <div class="ledger-row"><dt>회수 결과</dt><dd>영상 1건 복구 · 대원 1명 미복귀</dd></div>
+              <div class="ledger-row"><dt>대원 상태</dt><dd>실종 1명</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>바디캠 1대(CAM-01), 무전기 1대(전원 꺼짐)</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>폐점 시각 21:30. 순찰 중 마네킹 진열대 수 4개 확인. 테이프 종료 01:47.</dd></div>
+            </dl>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-01">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">01:47</span><span>테이프 끊김. 무전기 전원은 꺼진 게 아니라 배터리를 반대 방향으로 끼워 두고 있었다.</span></li>
+                <li><span class="det-t">B2</span><span>의류 구역 마네킹 네 개. 표지판에는 3개여야 한다고 적혀 있었다 — 2년 뒤에.</span></li>
+                <li><span class="det-t">출동</span><span>신고 접수 없음. 그런데 이상대응반은 01:53에 현장에 있었다. 6분.</span></li>
+              </ul>
+              <p class="sol-line">※ 저, 경비 아저씨한테 “뒤돌아보지 마세요”라고 들은 적 있어요… 진짜로 뒤돌아보고 끊긴 거예요? <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 03 · 청음 주공아파트 104동 13층
+           ============================================================ -->
+      <article class="doc" id="doc-rec-03" data-doc="rec-03" data-num="기록 03" data-title="청음 주공아파트 104동 13층" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 03 · CAM-03 · 야간 순찰 2조</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음 주공아파트 104동 13층</h1>
+              <p class="doc-sub">기록 03 · 테이프 표기 2003.11.04 · 공개 2026.12.17</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-done">복구 완료</span>
+            <span class="chip">선행 기록 02 — 지하상가 B2</span>
+            <span class="chip">첨부 · 공고 제2026-104호</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 03</dd></div>
+            <div><dt>상태</dt><dd>복구 완료</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2003.11.04</dd></div>
+            <div><dt>공개일</dt><dd>2026.12.17</dd></div>
+            <div><dt>승강기 표시</dt><dd>13F — 버튼 패널은 12까지</dd></div>
+            <div><dt>촬영</dt><dd>야간 순찰 2조 · CAM-03</dd></div>
+            <div><dt>회수 결과</dt><dd>실패 · 대원 2명 미복귀</dd></div>
+            <div><dt>진입 경로</dt><dd>청음 주공아파트 104동 승강기</dd></div>
+            <div><dt>현장 습득물</dt><dd>바디캠 1대, 승강기 버튼 패널 파편</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">청음 주공아파트 104동 승강기 및 계단실 전 구역은 매일 01:00~05:00 야간 출입통제를 시행한다. 해제 시각은 별도 공지에 따른다.</li>
+              <li data-n="2">104동의 층 버튼 패널은 12층까지만 각인되어 있다. 13층 표시가 점등된 승강기에 탑승하지 않는다.</li>
+              <li data-n="3">13층 문이 열린 상태로 승강기가 정지한 경우, 문을 닫거나 안쪽을 확인하지 않는다. 승강기 안에서 비상 호출 버튼을 누르고 12층으로 내린다.</li>
+              <li data-n="4">승강기 검사 필증의 층수(12층)와 실제 운행 층 표시가 다른 경우, 검사 필증을 임의로 수정하지 않고 이상대응반에 인계한다.</li>
+              <li data-n="5">104동 관련 민원(소음·층수 오표기·조명)은 접수 후 담당자 도장을 날인하여 보관한다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2003년 11월 4일 01시경, 청음 주공아파트 104동. 야간 순찰 2조 2명이 승강기에 탑승했다. 층 버튼 패널에는 12까지만 각인되어 있었고, 승강기 표시는 없는 층인 <strong>13F</strong>에서 멈췄다. 문이 반쯤 열린 상태였다.</p>
+            <p>문 안쪽의 형체는 <button class="mask" type="button" data-mask-id="m03a" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 문 안쪽 2.1m 지점에 성인 한 명 형상 · 4초간 정지 · 얼굴 판독 불가</span></button> 으로만 남아 있다. 해당 건물의 계단은 12층에서 끝난다. 공고문 기준 해당 구역 출입통제는 “해제 시까지” 유지된다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>문은 반쯤 열려 있었다. 안쪽 사람은 끝까지 움직이지 않았다.</p>
+            <p>13층 관련 민원 3건은 모두 접수 다음 날 담당 부서에서 서류가 회수되었고, 접수자 인적 사항과 처리 도장은 <button class="mask" type="button" data-mask-id="m03b" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">접수자 3명 — 동일인 아님 · 접수 다음 날 전원 철회 · 담당자 도장 삭제됨</span></button> 상태이다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>도장만 지워져 있다. 회수한 쪽은 이상대응반이다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>복구 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 일자</dt><dd>2003.11.06 (야간상황실 회수)</dd></div>
+              <div class="ledger-row"><dt>투입 인원</dt><dd>야간 순찰 2조 2명</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>청음 주공아파트 104동 승강기</dd></div>
+              <div class="ledger-row"><dt>회수 결과</dt><dd>실패 · 대원 2명 미복귀</dd></div>
+              <div class="ledger-row"><dt>대원 상태</dt><dd>미확인</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>바디캠 1대, 승강기 버튼 패널 파편</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>원래 12층까지 있는 복도식 아파트. 13층 표시는 밤에만 점등됨. 공고문 기준 출입통제 “해제 시까지” 유지.</dd></div>
+            </dl>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">04</span>첨부 · 공고 제2026-104호 (요약)</h2>
+            <p>청음시 시설관리공단 · 이상대응반 — 배포 2026.12.16. 야간 순찰대원(2조)의 복귀가 지연됨에 따라 104동 승강기 및 계단실 전 구역에 대해 매일 01:00~05:00 야간 출입통제를 시행한다. 해제 시각은 별도 공지 “해제 시까지”.</p>
+            <div class="badge-row">
+              <span class="badge b-lock">현장 봉쇄</span>
+              <span class="chip">공고 제2026-104호 · 게시 중</span>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="104동 13층 민원 접수 대장">
+              <table class="ledger-table">
+                <thead><tr><th>접수번호</th><th>접수일</th><th>민원 내용</th><th>처리 결과</th></tr></thead>
+                <tbody>
+                  <tr><td>104-03-01</td><td>2003.11.02</td><td>13층 조명 점등 소음</td><td>처리 완료 — 담당자 도장 판독 불가</td></tr>
+                  <tr><td>104-03-02</td><td>2003.11.02</td><td>층 표시 오표기 (13층 표시)</td><td>처리 완료 — 담당자 도장 판독 불가</td></tr>
+                  <tr><td>104-03-03</td><td>2003.11.03</td><td>승강기 버튼 패널 파손</td><td>처리 완료 — 담당자 도장 판독 불가</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-cap">※ 민원 3건 모두 접수 다음 날 담당 부서에서 서류가 회수되었다.</p>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-03">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">01:42</span><span>야간 순찰 2조 탑승. 버튼은 12층까지. 표시는 13층.</span></li>
+                <li><span class="det-t">필증</span><span>검사 필증은 12층까지. 13층 민원 3건은 접수 다음 날 이상대응반이 서류를 회수했다. 도장만 지워짐.</span></li>
+                <li><span class="det-t">사흘</span><span>1조가 실종된 지 사흘. 이상대응반은 첫날부터 104동에 있었다.</span></li>
+              </ul>
+              <p class="sol-line">※ 13층에는 아무도 안 산다고 했는데… 관리실 아저씨가 “밤에만 13층 불이 들어온다”고 했대요. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 04 · 청음시립수영장
+           ============================================================ -->
+      <article class="doc" id="doc-rec-04" data-doc="rec-04" data-num="기록 04" data-title="청음시립수영장" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 04 · CAM-04 · 야간 순찰 3조</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음시립수영장</h1>
+              <p class="doc-sub">기록 04 · 테이프 표기 2003.11.05 · 공개 2026.12.19</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-done">복구 완료</span>
+            <span class="chip">제한열람용 편집본</span>
+            <span class="chip">선행 기록 03 — 104동 13층</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 04</dd></div>
+            <div><dt>상태</dt><dd>복구 완료</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2003.11.05</dd></div>
+            <div><dt>공개일</dt><dd>2026.12.19</dd></div>
+            <div><dt>수심 표시판</dt><dd>0.0m — 전 구간, 교체 일자 미상</dd></div>
+            <div><dt>촬영</dt><dd>야간 순찰 3조 · CAM-04</dd></div>
+            <div><dt>진입 경로</dt><dd>지하 1층 기계실 비상계단 (정문 자동문 봉인)</dd></div>
+            <div><dt>회수 결과</dt><dd>실패 · 대원 1명 미확인</dd></div>
+            <div><dt>대원 상태</dt><dd>1명 복귀(진술 불가) · 1명 미확인</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">수영장 레인 및 지하 1층 기계실 구역의 야간 출입을 금한다.</li>
+              <li data-n="2">수심 표시가 0.0m로 되어 있는 구역에 물이 차 있는 경우, 진입하지 않는다.</li>
+              <li data-n="3">폐장 안내방송의 마지막 문장이 규정과 다를 경우, 방송에 응답하지 않고 즉시 철수한다.</li>
+              <li data-n="4">「청음시립수영장 이용수칙」 제6항의 문구는 변경하지 않는다. 제6항 — “수영장 영상을 처음부터 다시 보지 마십시오.”</li>
+              <li data-n="5">관제실 CCTV 4분할 화면 중 한 칸만 움직일 경우, 나머지 세 칸의 시각을 기준 시각으로 기록한다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2003년 11월 5일 새벽 3시 41분, 청음시립수영장. 석 달 전 문을 닫고 물을 뺀 수영장인데 물이 가득 차 있었다. 수심 표시판은 전부 <strong>0.0m</strong>였고, 교체 일자는 어디에도 적혀 있지 않았다.</p>
+            <p>입구에 붙은 「청음시립수영장 이용수칙」은 여섯 줄이었고, 마지막 한 줄은 “수영장 영상을 처음부터 다시 보지 마십시오.”였다. 폐장 안내방송이 “다시 들어오지 마십시오.”로 끊긴 뒤, 관제실 CCTV 4분할 화면에서 CAM-04 WATER 한 칸만 움직이며 수면 위로 누군가 일어섰다.</p>
+            <p>안내방송이 끊긴 직후의 음성은 <button class="mask" type="button" data-mask-id="m04a" data-kind="muted" aria-expanded="false"><span class="mask-closed">[음성 묵음]</span><span class="mask-open">복구 시도 — “다시 들어오지 마십시오.” 뒤 0.4초, 이어지는 남성 음성 “나와 계십니다”</span></button> 처리되어 있으며, 당시 복귀 대원 1명의 진술은 <button class="mask" type="button" data-mask-id="m04b" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">진술 녹취 — “물이… 없었습니다.” (이후 11분간 침묵)</span></button> 상태로 보존 중이다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>방송은 안내방송 담당자의 목소리가 아니었다. 같은 문장을 두 번 읽었다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>돌아온 대원은 물이 없었다고 했다. 그렇다면 CCTV에 비친 수면은 누구의 기억인가.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>복구 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 일자</dt><dd>2003.11.07 (야간상황실 회수)</dd></div>
+              <div class="ledger-row"><dt>투입 인원</dt><dd>야간 순찰 3조 2명</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>지하 1층 기계실 비상계단 (정문 자동문 봉인 상태)</dd></div>
+              <div class="ledger-row"><dt>회수 결과</dt><dd>실패 · 대원 1명 미확인</dd></div>
+              <div class="ledger-row"><dt>대원 상태</dt><dd>1명 복귀(진술 불가) · 1명 미확인</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>바디캠 1대(CAM-04), 어린이용 물안경 1점(경사로 입구)</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>석 달 전 문을 닫고 물을 뺀 수영장인데 물이 가득 차 있었다. 수심 표시판은 전부 “0.0m”. 교체 일자 미상.</dd></div>
+            </dl>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-04">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">03:41</span><span>3조 진입. 정문 자동문 봉인. 기계실 비상계단.</span></li>
+                <li><span class="det-t">0.0m</span><span>석 달 전 물을 뺐다. 그런데 레인에 물이 가득. 수심 표시판은 전부 0.0m, 교체 일자 없음.</span></li>
+                <li><span class="det-t">안경</span><span>어린이 물안경 1점 — 경사로 입구. 렌즈에 김 서림이 없다. 방금 전까지 누가 썼다.</span></li>
+              </ul>
+              <p class="sol-line">※ 수심 0.0m인데 물이 있으면… 그럼 여기 물은 몇 센티예요? 탐정님, 저 들어갈 거 아니죠? <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 06 · 청음여고 구관
+           ============================================================ -->
+      <article class="doc" id="doc-rec-06" data-doc="rec-06" data-num="기록 06" data-title="청음여고 구관" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 06 · CAM-06 · 야간 순찰 4조</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음여고 구관</h1>
+              <p class="doc-sub">기록 06 · 테이프 표기 2003.11.24 · 공개 2026.12.20</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-done">복구 완료</span>
+            <span class="chip">제한열람용 편집본</span>
+            <span class="chip">선행 기록 05 — 청음터미널 2층</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 06</dd></div>
+            <div><dt>상태</dt><dd>복구 완료</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2003.11.24</dd></div>
+            <div><dt>공개일</dt><dd>2026.12.20</dd></div>
+            <div><dt>교무실 벽시계</dt><dd>3시 4분 — 초침 없음</dd></div>
+            <div><dt>촬영</dt><dd>야간 순찰 4조 · CAM-06</dd></div>
+            <div><dt>진입 경로</dt><dd>구관 철문 → 3층 계단참 (보수 공사 중 표기)</dd></div>
+            <div><dt>회수 결과</dt><dd>실패 · 대원 1명 미복귀</dd></div>
+            <div><dt>현장 습득물</dt><dd>3학년 4반 출석부 1권(표지 훼손)</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">청음여고 구관 3층은 2003.11.30까지 사용 중지한다. 연장 여부는 청음시청 이상대응반이 결정한다.</li>
+              <li data-n="2">3학년 4반에서는 출석을 부르지 않는다. 출석부와 학급 명부의 인원이 다른 경우 명부를 기준으로 한다.</li>
+              <li data-n="3">교무실 벽시계가 3시 4분을 가리키고 있을 때는 교무실에 들어가지 않는다.</li>
+              <li data-n="4">구관 3층 복도에서 의자가 스스로 움직이는 것을 목격한 경우, 자리를 뜨지 말고 1층으로 내려온다.</li>
+              <li data-n="5">출석부 41번 항목의 이름은 어느 문서에도 옮겨 적지 않는다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2003년 11월 24일 새벽 3시 7분, 청음여고 구관 3층. 구관 사용 중지 안내는 2001년 3월에 게시된 뒤 두 번 연장되어 2003년 11월 30일까지 적혀 있었다. 3층 계단참의 “보수 공사 중” 표기와 달리 자재도 먼지도 없었고, 복도 끝 3학년 4반 문은 열려 있었다.</p>
+            <p>교무실 출석부에는 41명, 학급 명부에는 40명이 적혀 있었다. 차이 1명의 이름은 출석부 41번에만 적혀 있었다 — <button class="mask" type="button" data-mask-id="m06a" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">출석부 41번 · 정하윤 (2003.03.17 기준 재적 · 학급 명부 미등재)</span></button>. 교무실 벽시계는 3시 4분에 멈춘 채 초침 소리가 없었다. 수칙 6번은 “3학년 4반에서는 출석을 부르지 마십시오.”였다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>41번 이름은 교실 칠판에도 분필로 남아 있었다. 지운 사람이 아니라, 아무도 지우지 않았다.</p>
+            <p>관제실 4분할 화면 가운데 CAM-06 3F 복도 한 칸만 움직이며 구석의 의자 하나가 스스로 돌아갔다. 같은 시각 교실 안의 소리는 <button class="mask" type="button" data-mask-id="m06b" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 03:04:00~03:04:07, 교실 안에서 “하윤아” 하는 출석 호명 1회</span></button> 한 번뿐이었다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>출석을 부르지 말라더니, 부른 건 대원이 아니라 교실 안이었다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>복구 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 일자</dt><dd>2003.11.25 (야간상황실 회수)</dd></div>
+              <div class="ledger-row"><dt>투입 인원</dt><dd>야간 순찰 4조 1명</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>구관 철문 → 3층 계단참 (보수 공사 중 표기, 자재·먼지 없음)</dd></div>
+              <div class="ledger-row"><dt>회수 결과</dt><dd>실패 · 대원 1명 미복귀</dd></div>
+              <div class="ledger-row"><dt>대원 상태</dt><dd>1명 미복귀</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>3학년 4반 출석부 1권(표지 훼손)</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>출석부 인원 41명, 학급 명부 40명. 차이 1명의 이름은 출석부 41번에만 적혀 있음. 교실 칠판에도 같은 이름이 분필로 남아 있었다.</dd></div>
+            </dl>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-06">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">가출</span><span>실종 아님. 전부 ‘단순 가출’ 처리됨. 담당자 도장이 지워져 있다.</span></li>
+                <li><span class="det-t">41·40</span><span>출석부 41, 명부 40. 차이 1명 = 정하윤. 3학년 4반 폐반은 2001년 3월.</span></li>
+                <li><span class="det-t">03:04</span><span>벽시계 3시 4분에 멈춤. 초침 없음. 테이프 시작은 3시 7분.</span></li>
+              </ul>
+              <p class="sol-line">※ 41번 이름, 칠판에도 있었어요. 근데 아무도 그 이름을 기억 못 해요… 저만 못 본 건가요? <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 07 · 청음역 지하상가 B2 · 의류 구역
+           ============================================================ -->
+      <article class="doc" id="doc-rec-07" data-doc="rec-07" data-num="기록 07" data-title="청음역 지하상가 B2 · 의류 구역" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 07 · CAM-07 · 야간 순찰 1조</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음역 지하상가 B2 · 의류 구역</h1>
+              <p class="doc-sub">기록 07 · 테이프 표기 2004.03.14 · 공개 2026.12.21</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-done">복구 완료</span>
+            <span class="chip">게시 수칙 · 「마네킹은 3개여야 합니다」</span>
+            <span class="chip">선행 기록 01·02 — 지하상가 B2</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 07</dd></div>
+            <div><dt>상태</dt><dd>복구 완료</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2004.03.14</dd></div>
+            <div><dt>공개일</dt><dd>2026.12.21</dd></div>
+            <div><dt>HUD 시계</dt><dd>01:42:20 — 시각 고정, 구역 A → C</dd></div>
+            <div><dt>촬영</dt><dd>야간 순찰 1조 · CAM-07</dd></div>
+            <div><dt>진입 경로</dt><dd>청음역 3번 출구 지하 계단 (폐점 후 전 구역 셔터)</dd></div>
+            <div><dt>회수 결과</dt><dd>실패 · 귀환 여부 미확인</dd></div>
+            <div><dt>현장 습득물</dt><dd>점등 불가 형광등 1점(천장 고정식)</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">청음역 3번 출구 지하상가 B2 의류 구역의 마네킹은 3개여야 한다.</li>
+              <li data-n="2">마네킹 수가 3개가 아니라고 판단한 경우, 수를 소리 내어 세지 않는다.</li>
+              <li data-n="3">천장 형광등이 소등된 동안에는 위치를 이동하지 않는다.</li>
+              <li data-n="4">「마네킹은 3개여야 합니다」 수칙 표지의 재발행 일자가 폐점일(2004.02) 이후인 경우, 해당 표지를 회수하여 기록보관소에 보낸다.</li>
+              <li data-n="5">B2 의류 구역은 전 구역 셔터가 내려진 상태로 유지한다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2004년 3월 14일 새벽 1시 42분, 청음역 지하상가 B2 의류 구역. 폐점 후 전 구역 셔터가 내려진 통로에 마네킹이 <strong>넷</strong> 서 있었고, 게시된 수칙은 「마네킹은 3개여야 합니다」였다.</p>
+            <p>대원이 하나·둘·셋·넷 하고 세다가 “…넷이잖아.”라고 말한 순간 천장 형광등이 꺼지며 1.5초의 정적이 흘렀다. 다시 켜진 화면에서 시계는 01:42:20에 멈춘 채 위치만 A구역 → C구역으로 바뀌어 있었고, 네이비 마네킹 하나가 고개만 천천히 돌려 이쪽을 응시했다.</p>
+            <p>수칙 표지 하단의 재발행 일자는 <button class="mask" type="button" data-mask-id="m07a" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">재발행 2004.03.14 · 발행 부서 청음시 시설관리공단</span></button> 이며, 형광등이 꺼져 있던 1.5초는 <button class="mask" type="button" data-mask-id="m07b" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 01:42:20~01:42:22, 소등 직후 2프레임에서 마네킹 수 4 → 3</span></button> 으로 남아 있다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>의류 구역 폐점은 2004년 2월. 폐점한 구역에 3월 14일자 표지가 붙어 있었다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>다시 켜졌을 때 셋. 규칙대로면 그게 맞다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>복구 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 일자</dt><dd>2004.03.16 (야간상황실 회수)</dd></div>
+              <div class="ledger-row"><dt>투입 인원</dt><dd>야간 순찰 1조 1명</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>청음역 3번 출구 지하 계단 (폐점 후 전 구역 셔터 내림)</dd></div>
+              <div class="ledger-row"><dt>회수 결과</dt><dd>실패</dd></div>
+              <div class="ledger-row"><dt>대원 상태</dt><dd>귀환 여부 미확인</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>점등 불가 형광등 1점(천장 고정식)</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>의류 구역 마네킹 4개. 게시된 수칙은 「마네킹은 3개여야 합니다」. 수칙 표지 하단의 재발행 일자는 2004년 3월 14일인데, 해당 의류 구역 폐점은 2004년 2월이다.</dd></div>
+            </dl>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-07">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">B2</span><span>기록 01·02와 같은 곳. 2년 전에도 네 개, 지금도 네 개. 표지판은 “3개여야 합니다”.</span></li>
+                <li><span class="det-t">01:42</span><span>01:42:20 시계 멈춤. 위치 표시 A → C. A구역과 C구역 사이에 벽은 없다.</span></li>
+                <li><span class="det-t">형광등</span><span>점등 불가 형광등 1점 회수. 전원은 들어가 있었다.</span></li>
+              </ul>
+              <p class="sol-line">※ 하나 둘 셋 하고 세는데… 진짜로 넷이었어요. 제가 네 개라고 말하기 전에 불이 꺼졌어요. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 08 · 청음 주공 104동 승강기 · 거울
+           ============================================================ -->
+      <article class="doc" id="doc-rec-08" data-doc="rec-08" data-num="기록 08" data-title="청음 주공 104동 승강기 · 거울" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 08 · CAM-08 · 야간 순찰 1조</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음 주공 104동 승강기 · 거울</h1>
+              <p class="doc-sub">기록 08 · 테이프 표기 2004.03.21 · 공개 2026.12.22 22:00</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-done">복구 완료</span>
+            <span class="chip">게시 수칙 · 「거울 속 사람은 하나여야 합니다」</span>
+            <span class="chip">선행 기록 03 — 104동 13층</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 08</dd></div>
+            <div><dt>상태</dt><dd>복구 완료</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2004.03.21</dd></div>
+            <div><dt>공개</dt><dd>2026.12.22 22:00</dd></div>
+            <div><dt>HUD 시계</dt><dd>02:13:20 — 정지, 위치 1층 → 13층</dd></div>
+            <div><dt>촬영</dt><dd>야간 순찰 1조 · CAM-08</dd></div>
+            <div><dt>진입 경로</dt><dd>104동 승강기 1층 탑승 → 13층</dd></div>
+            <div><dt>회수 결과</dt><dd>실패 · 귀환 여부 미확인</dd></div>
+            <div><dt>현장 습득물</dt><dd>승강기 내부 거울 1면(벽면 고정식)</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">104동 승강기 내부 거울은 고정 상태를 유지한다. 거울을 덮거나 제거하지 않는다.</li>
+              <li data-n="2">거울 속 사람은 하나여야 한다. 둘 이상으로 확인된 경우 거울을 바라보지 않고 도착할 층의 버튼만 누른다.</li>
+              <li data-n="3">승강기 시계가 02:13:20에 멈춘 것이 확인되면, 층 표시가 13층인지 확인한다. 13층인 경우 문이 열리기 전에 비상 호출 버튼을 누른다.</li>
+              <li data-n="4">거울 속 인원이 셋이 된 경우에는 어떤 행동도 하지 않는다. 버튼도, 호출도, 응답도 하지 않는다.</li>
+              <li data-n="5">승강기 검사 필증은 12층까지로 한다. 13층 운행은 인정하지 않는다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2004년 3월 21일 02:13, 청음 주공 104동 승강기. 탑승한 야간 순찰대원 1명. 거울 앞에 선 자신과 뒤에 선 여자 — 둘. 게시된 수칙은 「거울 속 사람은 하나여야 합니다」였다. 시계가 02:13:20에서 멈추고 위치 표시만 1층 → 13층으로 바뀐다.</p>
+            <p>다시 점등된 거울 앞에는 노인이 하나 더 서 있었다. 거울 속 인원의 변화는 <button class="mask" type="button" data-mask-id="m08a" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 02:13:20~02:13:27, 거울 속 세 번째 인원(노인)이 거울 밖으로 한 걸음</span></button> 으로만 확인된다. 도착 안내 음성은 <button class="mask" type="button" data-mask-id="m08b" data-kind="muted" aria-expanded="false"><span class="mask-closed">[음성 묵음]</span><span class="mask-open">복구 시도 — “13층입니다.” 안내 음성 7초간 없음 · 대신 승강기 바깥에서 같은 문장</span></button> 이었다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>겹침 2프레임. 노인은 거울을 벗어나지 않았다. 거울이 노인을 벗어준 것이다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>안내 방송은 승강기 안에서 나지 않았다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>복구 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 일자</dt><dd>2004.03.22 (야간상황실 회수)</dd></div>
+              <div class="ledger-row"><dt>투입 인원</dt><dd>야간 순찰 1조 1명</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>104동 승강기 1층 탑승 → 13층 (층 버튼에 13 없음)</dd></div>
+              <div class="ledger-row"><dt>회수 결과</dt><dd>실패</dd></div>
+              <div class="ledger-row"><dt>대원 상태</dt><dd>귀환 여부 미확인</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>승강기 내부 거울 1면(벽면 고정식)</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>거울 속 인원 2명 → 3명. 게시된 수칙은 「거울 속 사람은 하나여야 합니다」. 수칙 표지 하단 관리번호는 104-13F로 적혀 있으나, 승강기 검사 필증에는 12층까지만 등재되어 있다.</dd></div>
+            </dl>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-08">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">02:13</span><span>02:13:20 정지 테이프. 이상대응반 회수 직전 복사본 확보 실패.</span></li>
+                <li><span class="det-t">필증</span><span>기록 03과 같은 승강기. 검사 필증은 12층까지. 이 구간에 13층은 없다.</span></li>
+                <li><span class="det-t">거울</span><span>거울 앞 인원: 하나(대원) → 둘(여자) → 셋(노인). 규칙은 “하나여야 합니다”.</span></li>
+              </ul>
+              <p class="sol-line">※ 거울에 제가 몇 명으로 보여요…? 아까는 둘이었는데. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 09 · 이상대응반 상황실 (복구 지연)
+           ============================================================ -->
+      <article class="doc" id="doc-rec-09" data-doc="rec-09" data-num="기록 09" data-title="이상대응반 상황실" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 09 · 재생성 중 · 이상대응반 상황실</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">이상대응반 상황실</h1>
+              <p class="doc-sub">기록 09 · 테이프 표기 미판독 · 공개 예정 2026.12.24 22:00</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-delay">복구 지연</span>
+            <span class="badge b-limit">열람 제한</span>
+            <span class="chip">공개 예정 2026.12.24 22:00</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 09</dd></div>
+            <div><dt>상태</dt><dd>복구 지연 · 열람 제한</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>판독 중 (복구 지연)</dd></div>
+            <div><dt>공개 예정</dt><dd>2026.12.24 22:00</dd></div>
+            <div><dt>기록 형태</dt><dd>상황실 CCTV 회의록 · 대응반 무전 녹취</dd></div>
+            <div><dt>복구 부서</dt><dd>야간상황실</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">상황실 CCTV 회의록은 열람 등급이 부여된 인원에 한해 열람한다. 현재 열람 제한 상태이다.</li>
+              <li data-n="2">4분할 관제 모니터 중 한 칸만 움직일 경우, 나머지 세 칸의 시각을 기준 시각으로 기록한다.</li>
+              <li data-n="3">대응반 무전 녹취의 손상 구간은 복구를 시도하지 않는다.</li>
+              <li data-n="4">순찰 대원의 호출이 없는 상태에서 대응반을 투입하지 않는다.</li>
+              <li data-n="5">상황실 내선 104번의 발신 기록은 매일 09:00에 확인한다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2026년 12월 16일 03시 1분, 이상대응반 상황실. 회의록 번호는 <strong>#05</strong>. 4분할 관제 모니터 가운데 한 칸만 움직이고 있었고, 나머지 세 칸은 같은 시각에 멈춰 있었다. 참석자 명단과 안건 일부는 가림 처리 상태이다.</p>
+            <p>무전 녹취는 전체가 손상된 상태로 입수되었으며, 복구가 완료되는 대로 2026년 12월 24일 22시에 공개할 예정이다.</p>
+            <div class="pull-note"><span class="pn-k">공개 예고</span><span>기록 09는 현재 복구 중입니다. 이 화면의 내용은 복구 진행에 따라 변경될 수 있습니다. 공개 예정 — 2026.12.24 22:00.</span></div>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>첨부 1 · 상황실 CCTV 회의록 #05</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>일시</dt><dd>2026-12-16 03:1█</dd></div>
+              <div class="ledger-row"><dt>참석</dt><dd>이상대응반 반장 외 <button class="mask" type="button" data-mask-id="m09a" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">참석자 4명 — 반장 · 무전 담당 1 · 회수 담당 2 (이름 비공개)</span></button></dd></div>
+              <div class="ledger-row"><dt>안건</dt><dd>기록 04 회수 실패 원인 분석 및 대응 등급 재산정</dd></div>
+              <div class="ledger-row"><dt>화면</dt><dd>CAM-01 ● · CAM-02 ● · CAM-04 WATER ● · CAM-13 ──</dd></div>
+              <div class="ledger-row"><dt>음성</dt><dd>녹취 구간 전체 암호화 — 복구 진행 중</dd></div>
+            </dl>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>회수 담당 2명은 01:40에 이미 104동에 있었다. 호출 기록은 없다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">04</span>첨부 2 · 대응반 무전 녹취 (부분 복구)</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>[01:42:07]</dt><dd><strong>대응1</strong> — 104동 승강기 13층 정지 확인. 문이 <button class="mask" type="button" data-mask-id="m09b" data-kind="muted" aria-expanded="false"><span class="mask-closed">[음성 묵음]</span><span class="mask-open">복구 시도 — “문이 닫혀 있습니다. 열 수 없습니다.”</span></button></dd></div>
+              <div class="ledger-row"><dt>[01:42:19]</dt><dd><strong>상황실</strong> — 대응2는 비상계단으로 이동하십시오.</dd></div>
+              <div class="ledger-row"><dt>[01:43:02]</dt><dd><strong>대응2</strong> — 계단은 12층까지만 있습… <span class="u-red">(이하 손상)</span></dd></div>
+              <div class="ledger-row"><dt>[01:44:10]</dt><dd><strong>대응1</strong> — 문이 반쯤 열려 있습니다. 안쪽에 사람이…</dd></div>
+              <div class="ledger-row"><dt>[01:44:11]</dt><dd><strong>상황실</strong> — 대답하지 마십시오.</dd></div>
+              <div class="ledger-row"><dt>[--:--:--]</dt><dd>녹취 구간 손상 — 약 4분 13초 · 최종 수신 주파수 104.13MHz · 송신자 위치 104동 13층 (등록되지 않은 기기)</dd></div>
+            </dl>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>대응1은 “문이 열려 있다”고 했다. 같은 시각, 다른 쪽에서는 “닫혀 있다”고 했다. 두 사람이 서로 다른 문을 보고 있었다.</p>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-09">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">#05</span><span>상황실 회의록. 4분할 중 한 칸만 움직임. 나머지 셋은 같은 시각에 멈춤.</span></li>
+                <li><span class="det-t">01:42</span><span>01:42:07 대응1 “13층 정지 확인”. 대응반은 그 시각 104동에 있었다. 신고는 없었다.</span></li>
+                <li><span class="det-t">104</span><span>내선 104번 · 주파수 104.13MHz · 송신 위치 104동 13층(등록되지 않은 기기).</span></li>
+              </ul>
+              <p class="sol-line">※ 상황실 내선이 104번이에요. 그 주파수 104.13MHz… 같은 숫자 같은데, 우연이겠죠? <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 10 · 청음터미널 1층 (미복구 · 현장 봉쇄)
+           ============================================================ -->
+      <article class="doc" id="doc-rec-10" data-doc="rec-10" data-num="기록 10" data-title="청음터미널 1층" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 10 · 복구 전 · 재봉인</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음터미널 1층</h1>
+              <p class="doc-sub">기록 10 · 테이프 표기 미판독 · 공개 예정 2026.12.26 22:00</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-miss">미복구</span>
+            <span class="badge b-lock">현장 봉쇄</span>
+            <span class="chip">공개 예정 2026.12.26 22:00</span>
+            <span class="chip">선행 기록 05 — 청음터미널 2층</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 10</dd></div>
+            <div><dt>상태</dt><dd>미복구 · 현장 봉쇄</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>미판독 (복구 전)</dd></div>
+            <div><dt>공개 예정</dt><dd>2026.12.26 22:00</dd></div>
+            <div><dt>장소</dt><dd>청음터미널 1층 승강장 · 매표소</dd></div>
+            <div><dt>봉인 번호</dt><dd>104-03 · 최초 봉인 2003.10.31 · 재봉인 7회</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">청음터미널 1층 승강장 및 매표소 구역은 봉인 상태를 유지한다. (현재 현장 봉쇄)</li>
+              <li data-n="2">03:14에 외곽 방면 막차 전광판이 점등된 경우, 전광판의 행선지를 확인하지 않는다.</li>
+              <li data-n="3">1층에 진입한 인원은 2층 대합실을 경유하여 나오지 않는다.</li>
+              <li data-n="4">1층 정문 봉인 테이프에 손상이 확인되면 즉시 이상대응반에 인계하고 재봉인한다.</li>
+              <li data-n="5">본 지침은 1층 봉인이 해제될 때까지 유효하다. 해제 시 이 문서는 무효가 된다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>청음터미널은 2003년 10월 31일 폐쇄되었다. 1층 정문은 봉인된 상태이며, 2층 대합실 기록(기록 05)은 이미 복구되었다. 기록 05에서 확인된 승차권의 행선지란은 공백이고, 발권 시각은 01:12이다.</p>
+            <p><strong>1층 테이프는 아직 복구되지 않았다.</strong> 전원이 차단된 1층 승강장 전광판에 “외곽 방면 막차” 한 줄이 03:14에 점등된 사례 2건이 접수되어 있다 — <button class="mask" type="button" data-mask-id="m10a" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 03:14:00 “외곽 방면 막차” 전광판 점등 · 1층 승강장 도착 안내 1회</span></button>.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>1층은 봉인돼 있다. 그런데 1층에 막차가 선다.</p>
+            <p>1층 정문 봉인 테이프에 기재된 봉인 번호는 <button class="mask" type="button" data-mask-id="m10b" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">봉인 번호 104-03 · 최초 봉인 2003.10.31 · 재봉인 7회</span></button> 이다. 재봉인 7회는 모두 다음 날 아침 5시 이전에 이뤄졌다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>봉인을 뜯은 사람은 셔터 옆에 신발을 두고 갔다. 매번 신발 한 짝씩.</p>
+            <div class="pull-note"><span class="pn-k">공개 예고</span><span>기록 10은 시즌 1 최종화입니다. 공개 예정 — 2026.12.26 22:00. 현재 현장 봉쇄로 복구가 보류되어 있습니다.</span></div>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>회수 예정 대장</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>회수 상태</dt><dd>미복구 — 복구 전</dd></div>
+              <div class="ledger-row"><dt>선행 기록</dt><dd>기록 05 — 청음터미널 2층 (2003.11.06)</dd></div>
+              <div class="ledger-row"><dt>진입 경로</dt><dd>1층 정문 봉인 — 진입로 확인 필요</dd></div>
+              <div class="ledger-row"><dt>예정 인원</dt><dd>야간 순찰 5조 (선행 기록 05와 동일)</dd></div>
+              <div class="ledger-row"><dt>현장 습득물</dt><dd>승차권 1매 (행선지 공백, 발권 시각 01:12)</dd></div>
+              <div class="ledger-row"><dt>비고</dt><dd>매표소 시계 10시 28분에 멈춤. 1층 전광판에만 03:14 외곽 방면 막차가 뜬다.</dd></div>
+            </dl>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-10">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">1층</span><span>터미널 1층. 10월 31일 폐쇄. 정문 봉인. 2층은 기록 05에서 끝났다.</span></li>
+                <li><span class="det-t">승차권</span><span>기록 05 승차권 — 행선지 공백, 발권 01:12. 매표소 시계는 10:28에 멈춰 있었다.</span></li>
+                <li><span class="det-t">03:14</span><span>외곽 방면 막차는 03:14. 1층 전광판에만 뜬다.</span></li>
+              </ul>
+              <p class="sol-line">※ 2층에선 1층으로 내려가는 계단을 못 봤어요. 그런데 전광판엔 1층 막차가 있대요… 저 흰 승차권, 행선지가 비어 있었어요. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           기록 00 · 탐정의 하루 (2004.04.12 · 외부 제보)
+           ============================================================ -->
+      <article class="doc" id="doc-rec-00" data-doc="rec-00" data-num="기록 00" data-title="탐정의 하루 · 2004.04.12" hidden>
+        <div class="doc-paper notebook">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">REC 00 · 비공식 · VHS 변환 1건</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 외부 제보 파일철 (열람실 미등록)</p>
+              <h1 class="doc-title">기록 00 · 탐정의 하루</h1>
+              <p class="doc-sub">기록일 2004.04.12 01:48:11 ~ 01:55:47 · 검수본 · 공개 일정 미정</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-limit">열람 제한</span>
+            <span class="chip">외부 제보 · 비공식</span>
+            <span class="chip">시즌 1.5 에필로그</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>기록 00</dd></div>
+            <div><dt>상태</dt><dd>열람 제한 (외부 제보)</dd></div>
+            <div><dt>기록일</dt><dd>2004.04.12 01:48:11</dd></div>
+            <div><dt>작성</dt><dd>사설탐정 1인</dd></div>
+            <div><dt>형태</dt><dd>비공식 조사일지 · VHS 변환 1건</dd></div>
+            <div><dt>공개</dt><dd>2026.12 검수본 (일정 미정)</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>이 기록에 대하여</h2>
+            <p>2004년 4월 12일 01시 48분. 사설탐정이 사무실 책상 위의 시즌 1 기록 지도와 수첩을 정리하던 날의 기록이다. 책상 위에는 2003년 11월부터 수집한 기록 01~10의 테이프 사본과 빨간 실이 놓여 있었다. 탐정은 말없이 테이프 한 개를 가방에 넣고, 문 앞에서 조수에게 짧게 한마디를 남겼다.</p>
+            <p>이 기록은 청음시 야간시설 기록보관소에 공식적으로 접수되지 않았으며, 외부 제보 경로로 입수되었다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>타임라인</h2>
+            <ul class="timeline">
+              <li><span class="tl-t">01:48:11</span><span class="tl-d">사무실 책상. 시즌 1 기록 지도 · 수첩 · 테이프 사본 4개. 빨간 실로 표시된 지점 — 104동 13층 → 지하상가 B2 → 청음터미널.</span></li>
+              <li><span class="tl-t">01:52:40</span><span class="tl-d">(음성) 조수 은솔 — “우리, 진짜로 외곽 가는 거예요?”</span></li>
+              <li><span class="tl-t">01:54:02</span><span class="tl-d">탐정, 테이프 1개를 가방에 넣음. 대사 없음.</span></li>
+              <li><span class="tl-t">01:55:30</span><span class="tl-d">탐정 — “<strong>…슬슬 움직이도록 하지.</strong>”</span></li>
+              <li><span class="tl-t">01:55:47</span><span class="tl-d">철문 닫힘. 암전.</span></li>
+            </ul>
+            <p class="notebook-quote">“…슬슬 움직이도록 하지.”</p>
+            <p>빨간 실 끝에 적힌 목적지는 <button class="mask" type="button" data-mask-id="m00a" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">복구 시도 — 수첩 모서리 필기 “제2터널 3.2km”</span></button> 로 남아 있다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>터널 표지판은 3.5km다. 누가 0.3km를 줄여 적었나.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>외부 제보 메모</h2>
+            <div class="pull-note"><span class="pn-k">참고</span><span>기록 00은 공식 복구 대장에 등재되어 있지 않습니다. 원본 테이프는 외부 제보 경로로 입수되었으며, 시즌 2 파일럿(외곽-01)과 이어집니다.</span></div>
+          </section>
+
+          <details class="memo-clip" data-memo="rec-00">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">01:48</span><span>책상 위 빨간 실. 104동 13층 → 지하상가 B2 → 청음터미널. 끝이 하나 더 있다.</span></li>
+                <li><span class="det-t">01:55</span><span>“슬슬 움직이도록 하지.” 탐정님이 그날 처음으로 ‘슬슬’이라고 하셨다.</span></li>
+                <li><span class="det-t">외곽</span><span>다음 주소는 청음외곽. 구 터널 관리소.</span></li>
+              </ul>
+              <p class="sol-line">※ 2004년 4월 12일. 책상 위 빨간 실이 외곽 국도까지 이어져 있었어요. 그날 탐정님이 처음으로 “슬슬”이라고 하셨어요. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           탐정 수첩 · 시즌 1 선행 조사 (외부 제보)
+           ============================================================ -->
+      <article class="doc" id="doc-det-notebook" data-doc="det-notebook" data-num="탐정 수첩" data-title="탐정 수첩 · 시즌 1 선행 조사" hidden>
+        <div class="doc-paper notebook">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">FIELD NOTE · 외부 제보 · 비공식</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 외부 제보 파일철 (열람실 미등록)</p>
+              <h1 class="doc-title">탐정 수첩 · 시즌 1 선행 조사</h1>
+              <p class="doc-sub">사설탐정 개인 기록 · 2003.11–2004.03 · 은솔 손글씨 첨부</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-limit">열람 제한</span>
+            <span class="chip">외부 제보 · 비공식</span>
+            <span class="chip">기록 00 파일철</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>수첩 번호</dt><dd>비공식 1</dd></div>
+            <div><dt>작성</dt><dd>사설탐정</dd></div>
+            <div><dt>기록 기간</dt><dd>2003.11 ~ 2004.03</dd></div>
+            <div><dt>입수 경로</dt><dd>외부 제보</dd></div>
+            <div><dt>상태</dt><dd>열람 제한</dd></div>
+            <div><dt>관련</dt><dd>기록 00 · 외곽-01</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>시즌 1 기록별 확인 메모</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>기록 01</dt><dd>“뒤돌아보지 마세요” — 경비가 먼저 알았다. 마네킹 4. 그 시절 표지는 없었다.</dd></div>
+              <div class="ledger-row"><dt>기록 03</dt><dd>검사 필증 12층까지. 13층 민원 3건 접수 다음 날 대응반이 서류 회수.</dd></div>
+              <div class="ledger-row"><dt>기록 04</dt><dd>수심 0.0m. 물 있음. 어린이 물안경 1점. 렌즈에 김 서림 없음.</dd></div>
+              <div class="ledger-row"><dt>기록 06</dt><dd>실종 아님. 전부 ‘단순 가출’ 처리됨. 담당자 도장 지워져 있음.</dd></div>
+              <div class="ledger-row"><dt>기록 07</dt><dd>마네킹 4 → 3. 표지 재발행 2004.03.14. 폐점은 2004.02.</dd></div>
+              <div class="ledger-row"><dt>기록 08</dt><dd>02:13:20 정지 테이프. 대응반 회수 직전 복사본 확보 실패.</dd></div>
+              <div class="ledger-row"><dt>기록 09</dt><dd>상황실 4분할 중 한 칸만 움직임. 내선 104 · 주파수 104.13MHz.</dd></div>
+              <div class="ledger-row"><dt>기록 10</dt><dd>터미널 1층 봉인. 03:14 외곽 방면 막차. 승차권 행선지 공백.</dd></div>
+            </dl>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>종합</h2>
+            <p>시즌 1 열 건 전부 같은 주소를 가리킨다 — <strong>청음외곽, 구 터널 관리소</strong>. 이상대응반은 항상 우리보다 6분 먼저 도착한다. 그들이 ‘신고’보다 먼저 안다.</p>
+            <p>다음 — 외곽으로.</p>
+            <p class="notebook-quote">“시작은 외곽이었다. 우리는 뒤늦게 따라간 것뿐이다.”</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>여백에 남긴 것</h2>
+            <p>수첩 마지막 장에는 빨간 실이 한 번 더 감겨 있고, 그 끝에 기록 00의 날짜 <strong>2004.04.12</strong>가 적혀 있다. 수첩의 표지는 2003년 겨울에 쓰인 것이다.</p>
+            <div class="det-only">
+              <p class="mask-note"><span class="mn-tag">탐정 대조</span>탐정은 시즌 1이 공개되기 전에 이미 모든 기록을 보고 있었다. 순찰대가 도착하기 전에, 우리보다 먼저.</p>
+            </div>
+          </section>
+
+          <details class="memo-clip" data-memo="det-notebook">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">01–10</span><span>여덟 건의 기록에 같은 주소가 하나씩 적혀 있었다. 청음외곽, 구 터널 관리소.</span></li>
+                <li><span class="det-t">대응반</span><span>매번 6분 먼저 도착한다. 신고 접수 전에.</span></li>
+                <li><span class="det-t">수첩</span><span>표지는 2003년 겨울. 우리보다 먼저 여기 있었다.</span></li>
+              </ul>
+              <p class="sol-line">※ 탐정님 대체 언제부터 여기 파고 계셨던 거예요…? <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           외곽-01 · 청음외곽 폐쇄 터널 관리소 (시즌 2 파일럿)
+           ============================================================ -->
+      <article class="doc" id="doc-out-01" data-doc="out-01" data-num="외곽-01" data-title="청음외곽 폐쇄 터널 관리소" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">TAPE 외곽-01 · CAM-A / CAM-B · 2인 조사팀</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 야간 순찰 테이프 복구 대장</p>
+              <h1 class="doc-title">청음외곽 폐쇄 터널 관리소</h1>
+              <p class="doc-sub">외곽-01 · 테이프 표기 2004.05.02 · 시즌 2 파일럿 v3 검수본</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-limit">열람 제한</span>
+            <span class="chip">파일럿 v3 스틸 4컷</span>
+            <span class="chip">첨부 1 · 청음외곽 국도관리단 야간 당직 수칙</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>기록 번호</dt><dd>외곽-01</dd></div>
+            <div><dt>상태</dt><dd>열람 제한 · 파일럿 검수본</dd></div>
+            <div><dt>테이프 표기 일자</dt><dd>2004.05.02</dd></div>
+            <div><dt>공개</dt><dd>미정 (시즌 2 파일럿 v3)</dd></div>
+            <div><dt>장소</dt><dd>청음외곽 국도 42km 지점 · 구 터널 관리소</dd></div>
+            <div><dt>촬영</dt><dd>2인 조사팀 — CAM-A 탐정 가슴캠 / CAM-B 조수 캠코더</dd></div>
+            <div><dt>조사 인원</dt><dd>사설탐정 1 · 조수 1 (외부 조사관)</dd></div>
+            <div><dt>기록 시간</dt><dd>02:14:07 – 02:14:36 (29초)</dd></div>
+            <div><dt>대응반</dt><dd>이상대응반 2인 진입 (02:14:22)</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>보존 및 열람 지침</h2>
+            <p class="sec-lead">※ 아래 지침은 열람자가 지켜야 할 사항이므로 가림 표시하지 않습니다.</p>
+            <ol class="guide-list">
+              <li data-n="1">청음외곽 국도 42km 지점, 구 터널 관리소 및 제2터널 구간은 03:00~05:00 야간 점검 시간 외 출입을 금한다.</li>
+              <li data-n="2">현장 조사는 2인 1조로 한다. 조원 수가 3명으로 확인된 경우, 인원을 세지 않고 즉시 철수한다.</li>
+              <li data-n="3">발광원은 기전이 다른 것으로 2개만 휴대한다. (손전등 1 · 예비 1)</li>
+              <li data-n="4">제2터널 내부에서는 「청음외곽 국도관리단 야간 당직 수칙」(첨부 1)을 우선 적용한다.</li>
+              <li data-n="5">비품·차량·장비의 수가 늘어난 것을 확인한 경우, 창고 방향으로 이동하지 않는다.</li>
+              <li data-n="6">현장에서 이상대응반 요원을 확인한 경우, 호출·신고 이력은 현장에서 따지지 않고 기록으로 남긴다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>개요</h2>
+            <p>2004년 5월 2일 02시 14분. 시즌 1 기록 이후 처음으로 <strong>청음외곽 국도 42km 지점의 폐쇄 터널 관리소</strong>에서 확보된 2인 조사팀의 기록이다. 탐정 가슴캠(CAM-A)과 조수 캠코더(CAM-B)가 같은 시각에 녹화되었다.</p>
+            <p>02:14:07 관리소 진입. 철문 잠김 없음. 실내 습기·곰팡이 다량. 형광등 1개만 점등 — 출력 불안정. 바닥에 고인 물에 형광등이 반사되었다. 02:14:14 복도 끝 벽면에 사람의 형상이 보였으나, 빛을 가릴 물체는 없었다.</p>
+            <p>02:14:22 이상대응반 2인 진입. “청음외곽 구역, 비인가 접근 확인. 즉시 차단한다.” 호출·신고 기록은 없었다. 02:14:29 붉은 경광등 점등, “촬영 중단하고 즉시 퇴거하십시오.” 02:14:36 테이프 종료.</p>
+            <p>대응반 현장 도착 시각은 02:14:22 — 접수 후 <button class="mask" type="button" data-mask-id="mS2a" data-kind="privacy" aria-expanded="false"><span class="mask-closed">비공개 처리(보안·민원)</span><span class="mask-open">0분 15초 (접수 시각 02:14:07)</span></button> 이 걸렸다. 관리소 내부에서 확인된 이상 개체는 <button class="mask" type="button" data-mask-id="mS2b" data-kind="tape" aria-expanded="false"><span class="mask-closed">[테이프 손상 구간]</span><span class="mask-open">인영(그림자) 1체 — 발광원 변화 없음 · 오른팔을 들고 고개를 기울임</span></button> 이다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>우리가 관리소에 들어온 시각이 02:14:07. 우리가 신고한 적은 없다. 15초 만에 국도에 올 수는 없다.</p>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>그림자가 손을 흔들었다. 조수는 아니다.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>첨부 1 · 청음외곽 국도관리단 야간 당직 수칙</h2>
+            <div class="rule-sheet">
+              <p class="rule-org">청음외곽 국도관리단 · 제2터널 관리소 게시</p>
+              <h3 class="rule-title">청음외곽 국도관리단 야간 당직 수칙</h3>
+              <p class="rule-sub">게시일 2004.05.01 · 매월 1일 갱신</p>
+              <ol class="rule-list">
+                <li data-n="1">야간 당직은 0시 교대와 4시 교대로 나누어 시행합니다.</li>
+                <li data-n="2">당직 중에는 관리소 형광등을 모두 켜 두십시오.</li>
+                <li data-n="3">이상 상황이 발생하면 관리소 무전기(채널 4)로 국도관리단에 보고하십시오.</li>
+                <li data-n="4">본 수칙과 다른 수칙이 서로 어긋날 경우, 먼저 나온 수칙을 따르십시오.</li>
+                <li data-n="5">제2터널 내부 점검은 2인 1조로 합니다. 조원이 셋으로 보이면 즉시 터널에서 나오십시오.</li>
+                <li data-n="6" class="rule-key">터널 안에서는 속도를 줄이지 마십시오.</li>
+                <li data-n="7">비품의 수가 늘어난 것을 발견하더라도 세어 보지 마십시오. 창고 문을 닫고 관리소로 돌아오십시오.</li>
+                <li data-n="8">관리소 전화가 울리면 세 번까지 받으십시오. 네 번째 벨이 울릴 때는 받지 마십시오.</li>
+                <li data-n="9">터널 안에서 마주 오는 차는 없습니다. 마주 오는 차가 보이면 전조등을 끄고 그대로 진행하십시오.</li>
+                <li data-n="10">사이드미러와 룸미러를 보지 마십시오. 뒤는 확인하지 않은 것으로 합니다.</li>
+              </ol>
+              <p class="rule-foot">※ 본 수칙은 매월 1일 갱신됩니다. 오늘이 2일이라면, 이 문서는 아직 갱신되지 않은 것입니다.</p>
+              <p class="rule-hand det-only">※ 6번이 문제예요. 터널에서 속도를 줄이지 말라니요. 평소엔 줄이라고 하면서. <span class="sol-sign">— 은솔</span></p>
+            </div>
+            <p class="mask-note"><span class="mn-tag">탐정 대조</span>게시일 2004.05.01. 테이프 날짜는 2004.05.02 — 오늘이 2일이니, 이 수칙은 아직 갱신되지 않았다.</p>
+            <p class="table-cap">※ 수칙 항목 1~3은 평범한 당직 안내, 6번이 현장에 게시된 유일한 이상 항목이다. 연속 4번 항목은 모순 수칙에 대한 선후 규칙이다.</p>
+          </section>
+
+          <section class="doc-sec" id="cam-gallery">
+            <h2><span class="sec-idx">04</span>첨부 2 · 캠코더 기록 (CAM-A / CAM-B)</h2>
+            <p class="cam-intro">파일럿 v3 스틸 4컷. <strong>정식판 연도 2004.05 적용 예정</strong> — 스틸 내부 OSD 날짜(2003.11.14)는 파일럿 v3 추출 시점 기준이며, 정식 공개 전 2004.05로 재합성된다.</p>
+            <div class="cam-filter" role="group" aria-label="카메라 시점 필터">
+              <button class="cam-btn" type="button" data-cam-filter="all" aria-pressed="true">전체 <span>4</span></button>
+              <button class="cam-btn" type="button" data-cam-filter="A" aria-pressed="false">CAM-A <span>탐정 가슴캠</span></button>
+              <button class="cam-btn" type="button" data-cam-filter="B" aria-pressed="false">CAM-B <span>조수 캠코더</span></button>
+            </div>
+            <p class="cam-status" id="camStatus" role="status">4컷 표시 중 · 전체</p>
+            <div class="cam-grid" id="camGrid">
+              <figure class="cam-card" data-cam="A">
+                <div class="cam-frame"><img src="cam_a_entry.jpg" width="720" height="1280" loading="lazy" alt="파일럿 v3 스틸 · REC 2003.11.14 02:14:09 CAM-A. 젖은 콘크리트 복도에서 여성 조수가 Hi8 캠코더를 두 손으로 들고 녹화등을 확인하다 렌즈 쪽을 본다."></div>
+                <figcaption>
+                  <p class="cam-badge"><b>CAM-A</b> 탐정 가슴캠 · 02:14:07–02:14:14</p>
+                  <h3 class="cam-title">진입 — 녹화등 확인</h3>
+                  <p class="cam-desc">탐정 가슴캠 1인칭. 좁은 콘크리트 복도. 조수 은솔이 Hi8 캠코더를 두 손으로 들고 녹화등을 확인하다 렌즈(탐정) 쪽을 본다. 습기 찬 바닥에 형광등이 반사된다.</p>
+                  <p class="cam-fine">파일럿 v3 스틸 · 정식판 연도 2004.05 적용 예정</p>
+                </figcaption>
+              </figure>
+              <figure class="cam-card" data-cam="B">
+                <div class="cam-frame"><img src="cam_b_shadow.jpg" width="720" height="1280" loading="lazy" alt="파일럿 v3 스틸 · REC 2003.11.14 02:14:20 CAM-B. 탐정의 어깨 너머 복도 끝 벽면에 사람 형상의 그림자가 팔을 들고 서 있다."></div>
+                <figcaption>
+                  <p class="cam-badge"><b>CAM-B</b> 조수 캠코더 · 02:14:14–02:14:22</p>
+                  <h3 class="cam-title">벽면 단독 그림자 이동</h3>
+                  <p class="cam-desc">탐정의 어깨 너머로 복도 끝 벽면을 촬영. 사람 없이 벽면에 사람 형상의 인영이 오른팔을 들고 고개를 기울이고 있다. 형광등은 고정되어 있다.</p>
+                  <p class="cam-fine">파일럿 v3 스틸 · 정식판 연도 2004.05 적용 예정</p>
+                </figcaption>
+              </figure>
+              <figure class="cam-card" data-cam="B">
+                <div class="cam-frame"><img src="cam_b_team.jpg" width="720" height="1280" loading="lazy" alt="파일럿 v3 스틸 · REC 2003.11.14 02:14:24 CAM-B. 헬멧과 마스크, 전술복 차림의 이상대응반이 백색 손전등을 카메라 쪽으로 향한 채 복도로 다가온다."></div>
+                <figcaption>
+                  <p class="cam-badge"><b>CAM-B</b> 조수 캠코더 · 02:14:22–02:14:29</p>
+                  <h3 class="cam-title">이상대응반 진입 — 무전 차단 명령</h3>
+                  <p class="cam-desc">좁은 복도에서 전술복·헬멧·마스크 차림의 이상대응반이 백색 손전등을 카메라 쪽으로 향한 채 다가온다. 먼 쪽 복도에 흐릿한 인영이 겹쳐 보인다.</p>
+                  <p class="cam-fine">파일럿 v3 스틸 · 정식판 연도 2004.05 적용 예정</p>
+                </figcaption>
+              </figure>
+              <figure class="cam-card" data-cam="A">
+                <div class="cam-frame"><img src="cam_a_standoff.jpg" width="720" height="1280" loading="lazy" alt="파일럿 v3 스틸 · REC 2003.11.14 02:14:32 CAM-A. 붉은 경광등이 번갈아 비치는 복도. 정면 6m 앞에 이상대응반 2인이 손전등을 고정하고, 오른쪽 근경에 조수 은솔이 캠코더를 내린 채 불안한 표정을 짓고 있다."></div>
+                <figcaption>
+                  <p class="cam-badge"><b>CAM-A</b> 탐정 가슴캠 · 02:14:29–02:14:36</p>
+                  <h3 class="cam-title">붉은 경광등 대치</h3>
+                  <p class="cam-desc">탐정 가슴캠 1인칭. 정면 약 6m 앞에 대응반 2인이 손전등을 고정. 오른쪽 근경에 조수 은솔이 캠코더를 내린 채 앞과 탐정 쪽을 번갈아 본다. 벽 위쪽에 붉은 경광등이 점등되어 있다.</p>
+                  <p class="cam-fine">파일럿 v3 스틸 · 정식판 연도 2004.05 적용 예정</p>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="table-cap">※ CAM-A는 탐정 가슴캠 1인칭(탐정 본인 몸·뒷모습 미노출), CAM-B는 조수 캠코더(조수 얼굴 미노출)이다. 컷 경계 — 7.0초 CAM-A → CAM-B, 21.8초 CAM-B → CAM-A.</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">05</span>첨부 3 · 현장별 마스크 · 장비 표</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="현장별 마스크·장비 표">
+              <table class="ledger-table">
+                <thead><tr><th>현장</th><th>착용 마스크</th><th>현장 게시 수칙</th><th>수칙서에만 있는 항목</th></tr></thead>
+                <tbody>
+                  <tr><td>구 터널 관리소 (실내·서류)</td><td>검은 마스크 — 사무실에서는 벗고, 현장 진입 시 착용</td><td>당직 수칙 — 교대 시각은 새벽 0시와 4시입니다</td><td>제2터널 점검은 2인 1조. 조원이 3인이면 즉시 철수하십시오</td></tr>
+                  <tr><td>제2터널 내부 (폐터널)</td><td>방진/반안면 방독마스크 + 고글</td><td>터널 안에서는 속도를 줄이지 마십시오</td><td>발광원은 기전이 다른 것으로 두 개만 · 비품이 늘어나면 창고에서 멀어지십시오</td></tr>
+                  <tr><td>국도 42km 지점 (야외 국도)</td><td>넥워머 (입 가림)</td><td>권장 속도는 시속 40킬로미터입니다</td><td>마주 오는 차는 없습니다 · 사이드미러를 보지 마십시오</td></tr>
+                  <tr><td>42km 휴게소 · 졸음쉼터</td><td>넥워머</td><td>휴게소에서는 아무것도 먹지 마십시오</td><td>누구와도 대화하지 마십시오 — 여기 사람은 당신뿐입니다</td></tr>
+                  <tr><td>폐건물 · 초소 (도심 외)</td><td>검은 마스크</td><td>이 건물에는 지하가 없습니다</td><td>계단 아래에서 발소리가 들리면 위로</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-hint">← 표는 좌우로 밀어서 볼 수 있습니다.</p>
+            <p class="table-cap">지급 장비 — 방진(반면) 1 · 넥워머 1 · 검은 마스크 1 · 고글 1 · 손전등 2 (기전 상이)</p>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">06</span>첨부 4 · 대응반 보고 대조표</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="대응반 보고와 탐정 수첩 대조표">
+              <table class="ledger-table cmp-table">
+                <thead><tr><th>항목</th><th>이상대응반 보고 (공식)</th><th>탐정 수첩 (현장 관측)</th></tr></thead>
+                <tbody>
+                  <tr><td>이상 개체</td><td class="cmp-official">현장 내 이상 개체 없음. 단순 무단 침입자 2인 퇴거 조치.</td><td class="cmp-field">벽면 그림자 실체 없음. 요원 도착이 너무 빠름 — 우리보다 먼저 와 있었다.</td></tr>
+                  <tr><td>최초 감지</td><td class="cmp-official">관제 자동 감지 02:11:52 — 비인가 출입 2명 확인 후 즉시 출동.</td><td class="cmp-field">우리가 관리소에 들어온 건 02:14:07. 신고는 우리가 한 적 없다.</td></tr>
+                  <tr><td>현장 도착</td><td class="cmp-official">02:14:22. 접수 후 0분 15초 소요.</td><td class="cmp-field">02:14:22 진입. 우리가 들어온 지 15초. 외곽 국도에서 그 거리를 15초에 올 수는 없다. 대기 중이었다.</td></tr>
+                  <tr><td>회수물</td><td class="cmp-official">현장 회수물 없음.</td><td class="cmp-field">캠코더 테이프 1개. 조수 가방 안에서 확인.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-cap">※ 대응반 보고의 최초 감지 시각(02:11:52)은 탐정 조사팀 진입(02:14:07)보다 2분 15초 이른 시각이다.</p>
+          </section>
+
+          <details class="memo-clip" data-memo="out-01">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">02:14:07</span><span>관리소 진입. 철문 잠김 없음. 형광등 하나. 조수 녹화등 확인 — 첫 대사 전부터 녹화 중이었다.</span></li>
+                <li><span class="det-t">02:14:14</span><span>벽면 인영. 오른팔을 들고 고개를 기울임. 탐정 정지·무언. 발광원 변화 없음.</span></li>
+                <li><span class="det-t">02:14:22</span><span>대응반 2인 진입. 호출·신고 기록 없음. 도착까지 15초. 무전 채널 선점.</span></li>
+                <li><span class="det-t">02:14:29</span><span>붉은 경광등. 대응반 “촬영 중단하고 즉시 퇴거하십시오.” 탐정 응답 없음.</span></li>
+              </ul>
+              <p class="sol-line">※ 녹화 버튼 누른 줄 알았는데 빨간불 안 들어온 줄… 아니 들어와 있었음. 저 그림자 진짜 나 아니야!! 무전기에서 “즉시 차단한다”고… 우리가 부른 적은 없는데? 탐정님 말 없이 막아서 주셨는데… 다리 진짜 떨렸어. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           협력 · 의상 지원 (S831)
+           ============================================================ -->
+      <article class="doc" id="doc-support-831" data-doc="support-831" data-num="협력" data-title="협력 · 의상 지원 (S831)" hidden>
+        <div class="doc-paper">
+          <header class="doc-head">
+            <div class="head-main">
+              <p class="tape-chip">COOP · S831 · 장비 · 의상 협력</p>
+              <p class="org-line">청음시 야간시설 기록보관소 · 협력 기록</p>
+              <h1 class="doc-title">협력 · 의상 지원 (S831)</h1>
+              <p class="doc-sub">협력 기록 · 배포 기준 2026년 · 시즌 2 외곽 조사</p>
+            </div>
+            <div class="doc-seal" aria-hidden="true"><span>청음시<br>야간시설<br>기록보관소</span></div>
+          </header>
+
+          <div class="badge-row">
+            <span class="badge b-limit">열람 가능</span>
+            <span class="chip">협력 · 의상 지원 (S831)</span>
+            <span class="chip">시즌 2 · 조수 착용 의상</span>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>분류</dt><dd>협력 기록</dd></div>
+            <div><dt>협력처</dt><dd>S831</dd></div>
+            <div><dt>적용</dt><dd>시즌 2 — 청음외곽 국도관리단 현장 조사</dd></div>
+            <div><dt>대상</dt><dd>조수 의상 (현장 조사 착장)</dd></div>
+            <div><dt>상태</dt><dd>코디 확정 전</dd></div>
+            <div><dt>배포</dt><dd>2026년</dd></div>
+          </dl>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">01</span>협력 안내</h2>
+            <ol class="guide-list">
+              <li data-n="1">본 기록은 청음시 야간시설 기록보관소의 공식 복구 기록이 아닌 장비·의상 협력 기록이다.</li>
+              <li data-n="2">협력 범위는 『야간 순찰 기록』 시즌 2 — 청음외곽 국도관리단 현장 조사(조수 착용 의상)에 한한다.</li>
+              <li data-n="3">의상 무드는 그런지 · 고딕 무드의 야간 조사 의상으로 한다.</li>
+              <li data-n="4">영상 내 자막·PPL·제품 노출은 하지 않으며, 설명란과 기록보관소 하단에 링크 한 줄만 표기한다.</li>
+              <li data-n="5">상세 항목은 시즌 2 조수 착용 코디 확정 후 갱신한다.</li>
+            </ol>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">02</span>지원 내역</h2>
+            <dl class="ledger">
+              <div class="ledger-row"><dt>협력처</dt><dd>S831</dd></div>
+              <div class="ledger-row"><dt>적용</dt><dd>시즌 2 — 조수 은솔, 현장 조사 착장</dd></div>
+              <div class="ledger-row"><dt>무드</dt><dd>그런지 · 고딕 무드 야간 조사 의상</dd></div>
+              <div class="ledger-row"><dt>노출</dt><dd>영상 내 노출 없음 · 설명란·기록보관소 하단 링크 1줄</dd></div>
+              <div class="ledger-row"><dt>갱신</dt><dd>추후 시즌 2 조수 착용 코디 확정 시 상세 항목 갱신</dd></div>
+            </dl>
+            <div class="pull-note"><span class="pn-k">안내</span><span>추후 시즌 2 조수 착용 코디 확정 시 상세 항목 갱신</span></div>
+          </section>
+
+          <section class="doc-sec">
+            <h2><span class="sec-idx">03</span>스토어 링크</h2>
+            <div class="link-box">
+              <p class="lb-k">S831 — 조수 의상 · 스타일</p>
+              <a class="store-link" href="https://mkt.shopping.naver.com/link/681c1c90815d2663a462d8e7" target="_blank" rel="noopener noreferrer">S831 스토어 열기 ↗</a>
+              <p class="link-url">https://mkt.shopping.naver.com/link/681c1c90815d2663a462d8e7</p>
+              <p class="link-note">※ 외부 링크는 새 창에서 열립니다. 링크는 설명란과 기록보관소 하단에 한 줄로만 표기됩니다.</p>
+            </div>
+          </section>
+
+          <details class="memo-clip" data-memo="support-831">
+            <summary>
+              <svg class="clip" viewBox="0 0 24 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 53V15a4.5 4.5 0 0 1 9 0v33a8 8 0 0 1-16 0V17"/></svg>
+              <span class="memo-headtext">
+                <span class="memo-tag">외부 제보 · 비공식</span>
+                <span class="memo-title">사설탐정 개인 메모 <small>· 은솔 손글씨 첨부</small></span>
+              </span>
+              <svg class="memo-caret" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+            </summary>
+            <div class="memo-body">
+              <p class="memo-src">입수 경로 — 외부 제보 · 기록보관소 비공식 파일철 · 열람실 미등록</p>
+              <ul class="det-list">
+                <li><span class="det-t">코디</span><span>시즌 2 조수 착장. 그런지 · 고딕 무드. 현장 진입 전에 갈아입는다.</span></li>
+                <li><span class="det-t">한 줄</span><span>“탐정님, 이 옷 어때요?” — “…움직이기 편한 걸로.”</span></li>
+              </ul>
+              <p class="sol-line">※ 탐정님은 “그런지”가 뭔지 아세요? 아무튼 저 이거 입고 외곽 갈래요. <span class="sol-sign">— 은솔</span></p>
+              <p class="memo-foot">이 메모는 청음시 야간시설 기록보관소 공식 문서가 아닙니다. 외부 제보 경로로 입수한 사본입니다.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <p class="foot-line">협력 · 의상 지원 — S831 · <a href="https://mkt.shopping.naver.com/link/681c1c90815d2663a462d8e7" target="_blank" rel="noopener noreferrer">https://mkt.shopping.naver.com/link/681c1c90815d2663a462d8e7</a></p>
+    <p class="foot-meta">청음시 야간시설 기록보관소 · CHEONGEUM TAPE ARCHIVE · 배포 기준 2026년</p>
+    <p class="foot-note">본 아카이브는 『야간 순찰 기록』 세계관의 창작 픽션입니다. 실존 인물·기관·사건과 무관합니다.</p>
+  </div>
+</footer>
+
+<audio id="archiveBgm" src="bgm.mp3" loop preload="none"></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROOT = document.documentElement;
+  var LS = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var SS = {
+    get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+  var toArray = function (n) { return Array.prototype.slice.call(n); };
+
+  /* ---------- 상단 바 높이를 CSS 변수로 (고정 사이드바 오프셋) ---------- */
+  var topbar = document.getElementById('topbar');
+  function setHeadH() {
+    if (!topbar) return;
+    ROOT.style.setProperty('--head-h', topbar.getBoundingClientRect().height + 'px');
+  }
+  setHeadH();
+  window.addEventListener('resize', setHeadH);
+  window.addEventListener('orientationchange', setHeadH);
+
+  /* ---------- 모바일 기록철 서랍 ---------- */
+  var sidebar = document.getElementById('sidebar');
+  var treeToggle = document.getElementById('treeToggle');
+  var scrim = document.getElementById('scrim');
+  function closeDrawer() {
+    if (sidebar) sidebar.classList.remove('is-open');
+    if (scrim) scrim.classList.remove('is-open');
+    if (treeToggle) treeToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (treeToggle && sidebar && scrim) {
+    treeToggle.addEventListener('click', function () {
+      var open = !sidebar.classList.contains('is-open');
+      sidebar.classList.toggle('is-open', open);
+      scrim.classList.toggle('is-open', open);
+      treeToggle.setAttribute('aria-expanded', String(open));
+    });
+    scrim.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeDrawer();
+    });
+  }
+
+  /* ---------- 기록철 폴더 접기/펼치기 ---------- */
+  toArray(document.querySelectorAll('.tree-folder')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      var list = document.getElementById(btn.getAttribute('aria-controls'));
+      if (list) list.hidden = expanded;
+    });
+  });
+
+  /* ---------- 기록 전환 ---------- */
+  var docs = toArray(document.querySelectorAll('article.doc'));
+  var navItems = toArray(document.querySelectorAll('.tree-item[data-doc]'));
+  var crumbCode = document.getElementById('crumbCode');
+  var crumbName = document.getElementById('crumbName');
+
+  function findDoc(id) {
+    for (var i = 0; i < docs.length; i++) {
+      if (docs[i].id === 'doc-' + id) return docs[i];
+    }
+    return null;
+  }
+
+  function openDoc(id, opts) {
+    opts = opts || {};
+    var target = findDoc(id) || docs[0];
+    if (!target) return;
+    docs.forEach(function (d) { d.hidden = (d !== target); });
+    navItems.forEach(function (b) {
+      b.setAttribute('aria-current', b.getAttribute('data-doc') === target.id.slice(4) ? 'true' : 'false');
+    });
+    if (crumbCode) crumbCode.textContent = target.getAttribute('data-num') || '';
+    if (crumbName) crumbName.textContent = target.getAttribute('data-title') || '';
+    SS.set('tape_doc', target.id.slice(4));
+    if (!opts.keepScroll) {
+      if (window.scrollTo) window.scrollTo(0, 0);
+    }
+    closeDrawer();
+  }
+
+  navItems.forEach(function (b) {
+    b.addEventListener('click', function () { openDoc(b.getAttribute('data-doc')); });
+  });
+
+  /* ---------- 외부 제보 폴더의 바로가기 (CAM-A/B · 스틸) ---------- */
+  toArray(document.querySelectorAll('[data-open]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var targetId = b.getAttribute('data-open');
+      var cam = b.getAttribute('data-cam-jump');
+      openDoc(targetId, { keepScroll: true });
+      if (cam) setCam(cam, true);
+      if (cam) {
+        var gallery = document.getElementById('cam-gallery');
+        if (gallery && gallery.scrollIntoView) gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ---------- 열람 뷰 (시청 보관소 ↔ 탐정 수첩) ---------- */
+  var viewBtns = toArray(document.querySelectorAll('.view-btn'));
+  var masks = toArray(document.querySelectorAll('.mask'));
+
+  function syncMaskAria() {
+    var det = ROOT.getAttribute('data-view') === 'detective';
+    masks.forEach(function (m) {
+      m.setAttribute('aria-expanded', String(det || m.classList.contains('is-open')));
+    });
+  }
+
+  function setView(mode, save) {
+    if (mode !== 'detective') mode = 'archive';
+    ROOT.setAttribute('data-view', mode);
+    viewBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-view-btn') === mode));
+    });
+    syncMaskAria();
+    if (save) LS.set('tape_view', mode);
+    setHeadH();
+  }
+
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view-btn'), true); });
+  });
+
+  /* ---------- 가림 표시 토글 (비공개 처리 · 테이프 손상 구간 · 음성 묵음) ---------- */
+  masks.forEach(function (m) {
+    var id = m.getAttribute('data-mask-id');
+    if (id && LS.get('tape_mask_' + id) === '1') m.classList.add('is-open');
+    m.addEventListener('click', function () {
+      if (ROOT.getAttribute('data-view') === 'detective') return;
+      var open = !m.classList.contains('is-open');
+      m.classList.toggle('is-open', open);
+      m.setAttribute('aria-expanded', String(open));
+      if (id) LS.set('tape_mask_' + id, open ? '1' : '0');
+    });
+  });
+
+  /* ---------- 사설탐정 개인 메모 접이식 부록 ---------- */
+  toArray(document.querySelectorAll('details.memo-clip')).forEach(function (d) {
+    var id = d.getAttribute('data-memo');
+    if (id && LS.get('tape_memo_' + id) === '1') d.open = true;
+    d.addEventListener('toggle', function () {
+      if (id) LS.set('tape_memo_' + id, d.open ? '1' : '0');
+    });
+  });
+
+  /* ---------- CAM-A / CAM-B 필터 ---------- */
+  var camBtns = toArray(document.querySelectorAll('[data-cam-filter]'));
+  var camCards = toArray(document.querySelectorAll('.cam-card'));
+  var camStatus = document.getElementById('camStatus');
+  var CAM_NAME = { all: '전체', A: 'CAM-A · 탐정 가슴캠', B: 'CAM-B · 조수 캠코더' };
+
+  function setCam(filter, save) {
+    if (filter !== 'A' && filter !== 'B') filter = 'all';
+    var shown = 0;
+    camCards.forEach(function (c) {
+      var ok = (filter === 'all' || c.getAttribute('data-cam') === filter);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    camBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cam-filter') === filter));
+    });
+    if (camStatus) camStatus.textContent = shown + '컷 표시 중 · ' + CAM_NAME[filter];
+    if (save) LS.set('tape_cam', filter);
+  }
+
+  camBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setCam(b.getAttribute('data-cam-filter'), true); });
+  });
+
+  /* ---------- 보관실 배경음 (사용자가 누를 때만 재생) ---------- */
+  var audio = document.getElementById('archiveBgm');
+  var bgmBtn = document.getElementById('bgmBtn');
+  var bgmState = document.getElementById('bgmState');
+
+  function setBgmUi(on) {
+    if (bgmBtn) bgmBtn.setAttribute('aria-pressed', String(on));
+    if (bgmState) bgmState.textContent = on ? 'ON' : 'OFF';
+  }
+
+  if (audio && bgmBtn) {
+    audio.volume = 0.35;
+    audio.loop = true;
+    bgmBtn.addEventListener('click', function () {
+      if (audio.paused) {
+        var played = null;
+        try { played = audio.play(); } catch (e) { played = null; }
+        if (played && typeof played.then === 'function') {
+          played.then(function () { setBgmUi(true); }).catch(function () { setBgmUi(false); });
+        } else if (played !== null) {
+          setBgmUi(true);
+        } else {
+          setBgmUi(!audio.paused);
+        }
+      } else {
+        audio.pause();
+        setBgmUi(false);
+      }
+    });
+    audio.addEventListener('play', function () { setBgmUi(true); });
+    audio.addEventListener('pause', function () { setBgmUi(false); });
+  }
+
+  /* ---------- 시작 상태 복원 ---------- */
+  setView(LS.get('tape_view') || 'archive', false);
+  setCam(LS.get('tape_cam') || 'all', false);
+  var savedDoc = SS.get('tape_doc');
+  if (savedDoc && findDoc(savedDoc)) {
+    openDoc(savedDoc, { keepScroll: true });
+  } else if (docs.length) {
+    openDoc(docs[0].id.slice(4), { keepScroll: true });
+  }
+  setBgmUi(false);
+})();
+</script>
+</body>
+</html>
