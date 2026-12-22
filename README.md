@@ -7,7 +7,7 @@
 
 | 파일 | 용도 |
 |---|---|
-| `index.html` | 사이트 전체 (HTML + CSS + JS 단일 파일, 외부 요청 0건) |
+| `index.html` | 사이트 전체 (HTML + CSS + JS 단일 파일). 제목·손글씨 웹폰트 2종(`Chosunilbo_myungjo` · `NostalgicPoliceVibe`)만 `cdn.jsdelivr.net`(눈누)에서 불러오며, 오프라인에서는 시스템 명조·손글씨로 대체됩니다. |
 | `cam_a_entry.jpg` · `cam_b_shadow.jpg` · `cam_b_team.jpg` · `cam_a_standoff.jpg` | 시즌 2 파일럿 v3 캠코더 스틸 4컷 (720×1280 JPEG) |
 | `bgm.mp3` | 전용 오컬트 앰비언트 배경음 (118초 · 80 kbps stereo · 약 1.2 MB). 헤더의 `🔊 보관실 배경음` 버튼을 눌러야 재생됩니다. |
 | `README.md` | 이 안내문 |
